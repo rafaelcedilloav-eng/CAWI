@@ -39,6 +39,13 @@ These works share part of the idea. CAWI must be measured against them and disti
 
 - **LOCAL** — *Enabling Learning On-device Contiguously for Agent LLMs* (arXiv:2608.15241, Aug 2026). A single-GPU runtime that adapts from interactions without pausing inference, with versioned KV-cache management.
 - **aTTT** — *No Time Like the Present: Agentic Test-Time Training for LLM Agents* (arXiv:2607.03441, Jul 2026). Continuous test-time training during multi-turn agent episodes.
+- **CacheReforge** (arXiv:2609.30884, Sep 2026): bounded recovery of stale KV caches when adapters change.
+- **bf16 rounding discards RL updates** (arXiv:2610.41073, Oct 2026): shows BF16 rounding silently drops small updates and proposes an unbiased fix. This is the same problem as known issue 1.
+- **MinT** (arXiv:2605.13779, May 2026): rollback at the adapter-revision level.
+- **SGAC** (arXiv:2611.10991, Nov 2026): sensitivity-gated accumulators for on-device learning with low-bit weights.
+
+An independent review found no single work that combines all five pieces (learning while serving, sparse selection with asynchronous integration, correct numeric precision, rollback, and a KV-cache policy). Each piece, however, is published separately. Any claim of novelty is therefore about the integrated system, not about any one component.
+
 - **Weight averaging and merging:** Model Soups (arXiv:2203.05482), WiSE-FT (arXiv:2109.01903), WARP (arXiv:2406.16768).
 - **Asynchronous RL training with in-flight weight updates:** PipelineRL (arXiv:2509.19128), AReaL (arXiv:2505.24298).
 - **Continual learning and forgetting:** RL's Razor (arXiv:2509.04259), Sparse Memory Finetuning (arXiv:2510.15103).
