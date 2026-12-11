@@ -51,6 +51,16 @@
 - **Host:** el mismo para todas las condiciones, y se anota en el preregistro.
 - **Antes del preregistro:** una medición exploratoria corta (no es puerta) dice si +8 % es alcanzable con 4+4 hilos en CPU. Si no lo es, el umbral no se mueve: se cambia la arquitectura. Por ejemplo, el integrador en núcleos E con prioridad idle, o solo entre ráfagas.
 
+- **Decidido el 11-dic** (arnés de Forja, T2, 52 pruebas y 28/28 mutantes atrapados):
+  - **Núcleos en la Tiny** (12 CPU lógicas, 6 físicos con HT):
+    - foreground en 0-3 (físicos 0-1);
+    - integrador en 4-7 (físicos 2-3);
+    - todo lo demás se fija en 8-11 durante la ventana de medición.
+    - Por eso la medición va después de Zero Fase 2.
+  - **Guardia:** loadavg_1 ≤ 1.0 solo antes del primer bloque, con 60 s de asentamiento entre bloques. Se excluyen las sesiones con procesos ajenos de más de 5 % de CPU en los núcleos asignados.
+  - **`min_clean_sessions = 32`** por condición. Si quedan menos, el resultado es NO CONCLUYE.
+  - **p99** se calcula sobre los tokens de las sesiones limpias de los dos bloques de cada condición juntos.
+
 ### 2.5 G6: un shock que haga daño y una compuerta de contenido
 - **[hipótesis]** El shock de v0.1 no dañó al modelo, así que G6 medía la detección de algo inofensivo.
 - **Shock calibrado:** v0.2 calibra la dosis en dev hasta que **B1 pierda ≥ 3 pts** en el dominio. Después preregistra esa dosis.
