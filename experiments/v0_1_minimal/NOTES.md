@@ -89,7 +89,11 @@ The deviation log is in `deviations/`. No threshold was touched.
    - B1's training forward had no parameters in the graph.
    - The fix touches only branches that B1 runs. The previous file is kept as `deviations/run_cawi_v0min.py.pre_b1fix_175c7df9`.
    - B2 and B3a ran with `175c7df9`; B1 ran with `31b91c32`.
-   - This fix was applied by the orchestrator while the original author was out of quota. Its independent review is still pending.
+   - This fix was applied by the orchestrator while the original author was out of quota.
+   - It was independently reviewed on 2026-12-11; see `deviations/revision_b1fix/revision_b1fix.md`.
+     - B2 and B3a are unaffected: they were checkpointed before the fix and see the same values.
+     - B1 matches its preregistered definition.
+     - Caveats: the review was done by code reading and stubbed traces, not by re-running. In B1's first step the FP32-initialized A matrix is not yet BF16-rounded, which is probably negligible.
 
 Note: `metadata.ts_start_utc` in the results file (19:40Z) is the start of the last resume (B1 only), not the start of the experiment. The run log begins at 2026-12-09 23:52Z (Stage 0 was later re-verified at 2026-12-10 03:16Z after the norm fix) and the last checkpoint closed at 2026-12-11 00:40Z.
 

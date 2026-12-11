@@ -1,0 +1,85 @@
+=== (a) diff de AST (sin comentarios) ===
+--- AST_vieja
++++ AST_nueva
+@@ -241,7 +241,7 @@
+     sr_gen = torch.Generator().manual_seed(seed + 10000)
+     _, wrappers = attach_cawi_lora(model, k_blocks=hp['k_blocks'], r=hp['lora_r'], alpha=hp['lora_alpha'], seed=seed)
+     for w in wrappers.values():
+-        w.use_served_ste = baseline in ('B2', 'B3a')
++        w.use_served_ste = True
+         w.sync_served_from_master(mode='rtn' if baseline == 'B1' else 'sr', gen=sr_gen)
+     eps_step = None if baseline == 'B1' else hp['eps_step']
+     opt = PostAdamWMaskedOptimizer(wrappers, lr=hp['lr'], weight_decay=hp['weight_decay'], eps_step=eps_step)
+@@ -330,6 +330,9 @@
+             if baseline in ('B2', 'B3a'):
+                 for w in wrappers.values():
+                     w.sync_served_from_master(mode='sr', gen=sr_gen)
++            elif baseline == 'B1':
++                for w in wrappers.values():
++                    w.sync_served_from_master(mode='rtn')
+             batch = make_sft_batch(tok, pairs, max_seq_len=hp['max_seq_len'])
+             opt.zero_grad()
+             out = model(input_ids=batch['input_ids'], attention_mask=batch['attention_mask'], use_cache=False)
+[n hunks AST = 2]
+
+=== bloques extraidos (vieja) ===
+for w in wrappers.values():
+    w.use_served_ste = (baseline in ("B2", "B3a"))
+    w.sync_served_from_master(mode="rtn" if baseline == "B1" else "sr", gen=sr_gen)
+---
+if baseline in ("B2", "B3a"):
+    for w in wrappers.values():
+        w.sync_served_from_master(mode="sr", gen=sr_gen)
+
+
+=== bloques extraidos (nueva) ===
+for w in wrappers.values():
+    # [DESV-B1 10-dic AETHER] B1 tambien usa la ruta STE: en B1 rtn(lora)==lora, asi que served==lora y el gradiente llega a lora.
+    w.use_served_ste = True
+    w.sync_served_from_master(mode="rtn" if baseline == "B1" else "sr", gen=sr_gen)
+---
+if baseline in ("B2", "B3a"):
+    for w in wrappers.values():
+        w.sync_served_from_master(mode="sr", gen=sr_gen)
+elif baseline == "B1":
+    # [DESV-B1 10-dic AETHER] served = RTN(lora) antes de cada micro-batch (B1 no tiene master FP32).
+    for w in wrappers.values():
+        w.sync_served_from_master(mode="rtn")
+
+
+=== (b) trazas por baseline ===
+B2: identica=True
+   vieja : (True, (('sr', 'gen'), ('sr', 'gen'), ('sr', 'gen'), ('sr', 'gen')))
+   nueva : (True, (('sr', 'gen'), ('sr', 'gen'), ('sr', 'gen'), ('sr', 'gen')))
+B3a: identica=True
+   vieja : (True, (('sr', 'gen'), ('sr', 'gen'), ('sr', 'gen'), ('sr', 'gen')))
+   nueva : (True, (('sr', 'gen'), ('sr', 'gen'), ('sr', 'gen'), ('sr', 'gen')))
+B1: identica=False
+   vieja : (False, (('rtn', 'gen'),))
+   nueva : (True, (('rtn', 'gen'), ('rtn', None), ('rtn', None), ('rtn', None)))
+RESULTADO (b) trazas: OK (B2/B3a identicas, B1 distinta)
+
+=== (c) condiciones sobre 'baseline' dentro de run_adaptive_baseline (archivo nuevo) ===
+  L491: CALL w.sync_served_from_master(mode="rtn" if baseline == "B1" else "sr", gen=sr_gen)
+  L491: baseline == "B1"
+  L493: baseline == "B1"
+  L493: eps_step = None if baseline == "B1" else hp["eps_step"]
+  L503: baseline == "B3a"
+  L566: baseline == "B3a" and tau > hp["s_max"]
+  L578: baseline == "B3a" and fisher_sel is not None
+  L584: baseline == "B3a"
+  L591: baseline == "B3a" and cooldown_left > 0
+  L602: baseline in ("B2", "B3a")
+  L605: baseline == "B1"
+  L628: baseline == "B3a"
+  L636: CALL opt.step(
+  L636: st_info = opt.step(
+  L645: baseline == "B1"
+  L645: q_mode = "rtn" if baseline == "B1" else "sr"
+  L656: baseline != "B3a"
+  L852: baseline in ("B1", "B3a") and (t % 8 in (0, 1)) and rev_pub > 0
+  L903: res = {
+
+=== llamadas a run_adaptive_baseline (archivo nuevo) ===
+  L463: def run_adaptive_baseline(
+  L1222: r = run_adaptive_baseline(

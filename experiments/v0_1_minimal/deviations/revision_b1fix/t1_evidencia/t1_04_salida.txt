@@ -1,0 +1,3 @@
+N=400000 bound=0.03341
+fraccion donde B1 'impuro' (init FP32 sin redondear) != B1 'puro' tras el 1er paso: 0.2782
+fraccion de coordenadas de A con |d|=lr < media ulp BF16 en el 1er paso: 0.0000

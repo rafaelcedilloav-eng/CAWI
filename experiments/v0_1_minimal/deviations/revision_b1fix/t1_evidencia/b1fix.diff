@@ -1,0 +1,23 @@
+--- experiments/v0_1_minimal/deviations/run_cawi_v0min.py.pre_b1fix_175c7df9	2026-12-10 03:15:43.000000000 +0000
++++ experiments/v0_1_minimal/code/run_cawi_v0min.py	2026-12-10 19:39:19.000000000 +0000
+@@ -486,7 +486,8 @@
+ 
+     _, wrappers = attach_cawi_lora(model, k_blocks=hp["k_blocks"], r=hp["lora_r"], alpha=hp["lora_alpha"], seed=seed)
+     for w in wrappers.values():
+-        w.use_served_ste = (baseline in ("B2", "B3a"))
++        # [DESV-B1 10-dic AETHER] B1 tambien usa la ruta STE: en B1 rtn(lora)==lora, asi que served==lora y el gradiente llega a lora.
++        w.use_served_ste = True
+         w.sync_served_from_master(mode="rtn" if baseline == "B1" else "sr", gen=sr_gen)
+ 
+     eps_step = None if baseline == "B1" else hp["eps_step"]
+@@ -601,6 +602,10 @@
+             if baseline in ("B2", "B3a"):
+                 for w in wrappers.values():
+                     w.sync_served_from_master(mode="sr", gen=sr_gen)
++            elif baseline == "B1":
++                # [DESV-B1 10-dic AETHER] served = RTN(lora) antes de cada micro-batch (B1 no tiene master FP32).
++                for w in wrappers.values():
++                    w.sync_served_from_master(mode="rtn")
+ 
+             batch = make_sft_batch(tok, pairs, max_seq_len=hp["max_seq_len"])
+             opt.zero_grad()
