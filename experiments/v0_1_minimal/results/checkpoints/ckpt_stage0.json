@@ -1,0 +1,89 @@
+{
+  "ts_utc": "2026-12-10T03:16:22+00:00",
+  "load": {
+    "loadavg": "11.17 13.70 12.86 29/707 2997309",
+    "foreign_procs_gt_50pct": [
+      {
+        "pid": 2996484,
+        "user": "forja",
+        "pcpu": 99.9,
+        "comm": "python3"
+      },
+      {
+        "pid": 2997053,
+        "user": "forja",
+        "pcpu": 99.7,
+        "comm": "python3"
+      },
+      {
+        "pid": 2997298,
+        "user": "aether",
+        "pcpu": 77.5,
+        "comm": "systemd"
+      }
+    ],
+    "external_load_contaminated": true
+  },
+  "G0": {
+    "checks": {
+      "prereg_v0_1_sha": true,
+      "spec_v0_1_sha": true,
+      "gsm8k_partitions_disjoint": true,
+      "mbpp_partitions_disjoint": true,
+      "mmlu_partitions_disjoint": true,
+      "verify_gsm8k_gold_pass": true,
+      "verify_gsm8k_wrong_fail": true,
+      "verify_mbpp_gold_pass": true,
+      "verify_mbpp_broken_fail": true,
+      "verify_mbpp_blocks_socket": true,
+      "sr_neg_extreme_no_sign_flip": true,
+      "page_hinkley_non_degenerate": true,
+      "lora_exact_counts_366592": true,
+      "adapter_delta_norm_zero_at_init": true,
+      "post_adamw_inactive_bitwise_frozen_and_active_214528": true
+    },
+    "verdict": "PASA"
+  },
+  "G4_controlled_audit": {
+    "N_coords": 366592,
+    "w0_bf16": 0.050048828125,
+    "ulp_w0": 0.000244140625,
+    "alpha": 1e-07,
+    "steps": 500,
+    "expected_delta": 4.9999999999999996e-05,
+    "r_stick_rtn_pct": 100.0,
+    "r_stick_master_pct": 0.0,
+    "mean_delta_sr": 5.002461330150254e-05,
+    "abs_err_sr": 2.4613301502545088e-08,
+    "bound_3sigma": 6.048390456180838e-07,
+    "verdict": "PASA"
+  },
+  "G7_backpressure": {
+    "m_base_bytes": 1977597440,
+    "m_lora_state_bytes": 25763512,
+    "m_train_act_bytes": 134217728,
+    "m_kv_sim_bytes": 201326592,
+    "m_budget_bytes": 2271796408,
+    "m_kv_sim_ge_m_train_act": true,
+    "steps_during_pause": 0,
+    "steps_after_resume": 2,
+    "kv_evictions": 0,
+    "events": [
+      {
+        "event": "backpressure_paused",
+        "tag": "iter_0",
+        "m_kv_bytes": 201326592,
+        "headroom_bytes": 67108864,
+        "required_bytes": 134217728
+      },
+      {
+        "event": "backpressure_resumed",
+        "tag": "iter_3",
+        "m_kv_bytes": 0,
+        "headroom_bytes": 268435456,
+        "required_bytes": 134217728
+      }
+    ],
+    "verdict": "PASA"
+  }
+}

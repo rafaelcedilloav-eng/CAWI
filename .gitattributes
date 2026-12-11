@@ -1,2 +1,4 @@
 original/** -text
 SHA256SUMS -text
+docs/v0_1/** -text
+experiments/** -text

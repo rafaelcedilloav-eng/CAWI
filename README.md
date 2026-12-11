@@ -1,6 +1,6 @@
 # CAWI — Continuous Asynchronous Weight Integration
 
-**Status:** early design and research. Nothing here has been shown to work yet. Experiments come next, and every result, good or bad, will be published in this repo.
+**Status:** the first experiment is done, and it **falsified** the minimal version (v0.1). The safety side held: no forgetting, almost no drift, and bit-exact numerics. The learning gain was too small (+2.17 pts against the +4.0 preregistered), latency was measured on a loaded host, and the drift gate did not catch a small poisoning burst. Details are in [`experiments/v0_1_minimal/NOTES.md`](experiments/v0_1_minimal/NOTES.md). Every result, good or bad, is kept in this repo.
 
 ## The idea
 
@@ -51,11 +51,44 @@ An independent review found no single work that combines all five pieces (learni
 - **Continual learning and forgetting:** RL's Razor (arXiv:2509.04259), Sparse Memory Finetuning (arXiv:2510.15103).
 - **Low-rank training and sparse selection:** GaLore, SLIDE.
 
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `original/` | The 17-June-2026 design, unmodified |
+| `docs/v0_1/CAWI_v0.md` | Mathematically corrected specification v0.1 (sha256 `67973c89…`) |
+| `docs/v0_1/PREREGISTRO_v0min.md` | Frozen preregistration: gates, thresholds and baselines (sha256 `3d3f64bc…`) |
+| `docs/v0_1/CIERRE_CONDICIONES_v0_1.md`, `diff_v0_to_v0_1.diff` | Where each reviewer condition was closed, and the full diff from v0 to v0.1 |
+| `experiments/v0_1_minimal/code/` | The exact code that produced the results (hashes match `metadata.code_sha256`) |
+| `experiments/v0_1_minimal/results/` | Report, raw results JSON, run log and per-seed checkpoints |
+| `experiments/v0_1_minimal/deviations/` | Deviation log and the files that were superseded |
+| `experiments/v0_1_minimal/NOTES.md` | Gate-by-gate reading of the result |
+
+Documents under `docs/v0_1/` and the report are in Spanish. They are kept byte-for-byte as frozen, which is why they still contain the lab machine's paths.
+
+## Result of v0.1-minimal (Qwen2.5-0.5B-Instruct, CPU, 3 seeds)
+
+| Gate | Verdict |
+|---|---|
+| G0 integrity | PASS |
+| G1 in-domain gain ≥ +4.0 pts | **FAIL** (+2.17, CI95 [+0.50, +4.33]) |
+| G2 forgetting | PASS |
+| G3 drift (canary KL) | PASS |
+| G4 sticking | **FAIL** (the controlled audit passes; master sticking in the stream is 6.1e-05, not 0) |
+| G5 serving latency | **FAIL** (+49.7 % p99, on an externally loaded host) |
+| G6 corruption shock (diagnostic) | **FAIL** (committed in 3/3 seeds) |
+| G7 backpressure (diagnostic) | PASS |
+
 ## Roadmap
 
-1. `docs/CAWI_v0.md`: a mathematically sound version of the mechanism, with the known problems fixed.
-2. A minimal experiment on a small open model: continuous integration against periodic fine-tuning and against no updates. It measures in-domain gain, forgetting on held-out tasks, and serving latency.
-3. A write-up with whatever the results are.
+1. ~~`docs/CAWI_v0.md`: a mathematically sound version of the mechanism.~~ Done (`docs/v0_1/`).
+2. ~~A minimal experiment on a small open model.~~ Done: v0.1 was falsified (see above).
+3. v0.2, which needs a new preregistration before any run:
+   - a content-level pre-commit check that can see a small poisoning burst (G6);
+   - a stream sticking tolerance defined relative to FP32 ulp (G4);
+   - G5 repeated on an idle host, with a load guard;
+   - a learning-rate and gating budget aimed at the G1 gap, with thresholds fixed before the run.
+4. A write-up with whatever the results are. Nothing is published without the author's approval.
 
 ## License
 

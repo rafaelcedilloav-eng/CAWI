@@ -1,0 +1,60 @@
+{
+  "ts_change_utc": "2026-12-10T03:15:50+00:00",
+  "spec_reference": "CAWI_v0.md §3.6 (line 153): 'total adapter norm bound ‖Δ_cand^{BF16}‖_F ≤ ε_total'",
+  "old_definition": "sqrt(sum_p (||A_p||_F^2 + ||B_p||_F^2)) -> equals ~6.125 at B=0 due to Kaiming init of A_p, rejecting 17/17 commits",
+  "new_definition": "sqrt(sum_p ((alpha/r)^2 * tr((B_p^T B_p)(A_p A_p^T)))) == ||Delta_W||_F -> equals 0.0 identically at B=0",
+  "cawi_core_sha256_before": "17eb018127572bfe0e66101a0d48fb94b72045643368a2dfa94d887792265e70",
+  "cawi_core_sha256_after": "ae5d8372a03bd703e60e56dff8514f8a7a719946905ec777de533e4bcd5a91a7",
+  "run_cawi_v0min_sha256_before": "db5f1ec602a9bd96006fffebec29f011dae08b652c561ce616e63f222901136a",
+  "run_cawi_v0min_sha256_after": "175c7df9e800c0450e7c5e5f40d3e7d6e173cad4d3728224e42a605614b09778",
+  "runs_using_old_version": [
+    "ckpt_B3a_seed101.bug_norm_bak (archived separately, NOT included in final results; B0 and G5 do not call adapter_total_fro_norm)"
+  ],
+  "runs_using_new_version": [
+    "Stage0 (re-verified 15/15)",
+    "B3a seeds 101, 202, 303",
+    "B2 seeds 101, 202, 303",
+    "B1 seeds 101, 202, 303"
+  ],
+  "zero_mixed_versions": true,
+  "interruption_deviation": {
+    "ts_interruption_utc": "2026-12-10T06:38:00+00:00",
+    "ts_last_progress_utc": "2026-12-10T06:33:14+00:00",
+    "ts_host_reboot_utc": "2026-12-10T09:56:00+00:00",
+    "ts_resume_utc": "2026-12-10T10:02:13+00:00",
+    "resume_pid": 10113,
+    "kernel_after_reboot": "7.0.0-48-generic",
+    "cause": "Actualizaciones automáticas de Ubuntu (needrestart) reiniciaron los servicios de sesión a las 06:38Z matando la sesión tmux cawi_part_c; posterior reinicio controlado de Tiny a las 09:56Z con kernel nuevo (needrestart corregido para no tocar aether-*).",
+    "interrupted_run": "B3a_s202 (Stream t=100/120, rev=14, acc_ok=(D1:12, D2:12), self=24, ref=76)",
+    "resumed_from_checkpoint": "ckpt_B3a_seed101.json (repite B3a_s202 íntegra desde t=0 con --resume)",
+    "partial_run_discarded": true,
+    "latency_metrics_unmixed": "La corrida interrumpida B3a_s202 no generó checkpoint ni se reutiliza estado parcial alguno; sus tiempos/métricas parciales se descartan por completo y no se mezclan con otras corridas. Gate G5 ya había concluido en ckpt_G5.json a las 00:54:22Z antes de la interrupción.",
+    "verified_checkpoints_before_resume": {
+      "ckpt_stage0.json": "89c0a0485b06e4027a6cd19a09169b68612b23a70c7e3c8c405d5777a868c3e4",
+      "ckpt_B0.json": "99edaf5c322c1dca733286b106cb67312bdfb2e8bdcf01c16ae77057b47566e4",
+      "ckpt_G5.json": "ad7320bd03ae511ab2c287f3c91cd38de771f7f1d9091c0582653583a2721742",
+      "ckpt_B3a_seed101.json": "be91bbd41fbfc0d14d993fc1d70023d36057b68a8150f027de48d9ed8a15773a"
+    },
+    "code_sha256_verified_unchanged": {
+      "cawi_core.py": "ae5d8372a03bd703e60e56dff8514f8a7a719946905ec777de533e4bcd5a91a7",
+      "run_cawi_v0min.py": "175c7df9e800c0450e7c5e5f40d3e7d6e173cad4d3728224e42a605614b09778"
+    }
+  },
+  "b1_grad_path_deviation": {
+    "ts_crash_utc": "2026-12-10T19:26:00+00:00",
+    "ts_fix_utc": "2026-12-10T19:39:19+00:00",
+    "applied_by": "AETHER (Neon sin cuota semanal de agy; código y registro quedan para su revisión)",
+    "symptom": "B1_s101 murió en la primera ventana de commit: run_commit_window -> loss.backward() -> RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn",
+    "cause": "run_cawi_v0min.py:489 ponía use_served_ste=False para B1; en cawi_core.py:104-112 el forward de entrenamiento usa entonces solo los buffers served_A/served_B (sin parámetros en el grafo). La ruta de entrenamiento de B1 nunca se había ejecutado antes de este punto.",
+    "fix": "Solo run_cawi_v0min.py, solo ruta B1: (1) use_served_ste=True para todos los baselines (B2/B3a ya eran True: sin cambio para ellos); (2) antes de cada micro-batch de B1, sync_served_from_master(mode='rtn'). Como B1 reescribe lora en BF16-RTN tras cada step (rtn_direct_no_master), rtn(lora)==lora y served==lora exactamente: el forward es numéricamente lora y el gradiente llega a lora. Semántica de B1 (online ingenuo RTN, sin master FP32) intacta.",
+    "run_cawi_v0min_sha256_before": "175c7df9e800c0450e7c5e5f40d3e7d6e173cad4d3728224e42a605614b09778",
+    "run_cawi_v0min_sha256_after": "31b91c321e6812cedc9f7e4244a0ab7d1b980d4cdc69b306e1d9e52e150efc14",
+    "cawi_core_sha256_unchanged": "ae5d8372a03bd703e60e56dff8514f8a7a719946905ec777de533e4bcd5a91a7",
+    "backup": "run_cawi_v0min.py.pre_b1fix_175c7df9",
+    "smoke_test": "LoRALinearRCU real de cawi_core, 2 pasos con rtn_direct_no_master=True: gradiente presente, 128 coords cambian por paso, lora queda en BF16, max|served-lora|=0.0 -> SMOKE B1 OK",
+    "version_note": "B3a y B2 (3 semillas c/u) corrieron con run 175c7df9; B1 (3 semillas) corre con run 31b91c32. El diff entre ambos solo toca ramas que ejecuta B1 (use_served_ste de B2/B3a ya era True; el elif nuevo solo corre con baseline=='B1'), así que B2/B3a habrían ejecutado código idéntico. La afirmación previa 'B1 seeds 101, 202, 303' en runs_using_new_version se refiere a cawi_core ae5d8372, que no cambia.",
+    "partial_run_discarded": "B1_s101 no generó checkpoint ni hizo ningún step; no hay estado parcial que reutilizar.",
+    "relaunch": "launch_cawi_v0min.sh --apply --authorized-by-aether --resume (carga Stage0, B0, G5, B3a x3 y B2 x3 desde checkpoints; corre solo B1 x3)",
+    "no_b1_results_seen_before_fix": true
+  }
+}

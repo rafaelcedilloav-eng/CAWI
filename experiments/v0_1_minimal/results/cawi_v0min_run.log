@@ -1,0 +1,469 @@
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1118: SyntaxWarning: "\D" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\D"? A raw string is also an option.
+  rep_path = out_dir / "REPORTE_v0min.md"
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\g" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\g"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\g" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\g"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\D" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\D"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\g" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\g"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1118: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+  rep_path = out_dir / "REPORTE_v0min.md"
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\|" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\|"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\l" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\l"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\l" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\l"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\%" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\%"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1118: SyntaxWarning: "\D" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\D"? A raw string is also an option.
+  rep_path = out_dir / "REPORTE_v0min.md"
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\l" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\l"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1118: SyntaxWarning: "\g" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\g"? A raw string is also an option.
+  rep_path = out_dir / "REPORTE_v0min.md"
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\D" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\D"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\D" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\D"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+  """
+/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py:1117: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+  """
+[2026-12-09T23:52:49+00:00] [INIT] Loading Qwen/Qwen2.5-0.5B-Instruct and frozen datasets (OMP=8) | load=3.83 3.75 3.52 6/741 2732873 ext_contam=True
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  30%|███       | 87/290 [00:00<00:00, 826.29it/s]Loading weights:  59%|█████▊    | 170/290 [00:00<00:00, 592.94it/s]Loading weights:  80%|████████  | 233/290 [00:00<00:00, 492.07it/s]Loading weights:  98%|█████████▊| 285/290 [00:00<00:00, 481.85it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 525.86it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 192813.98 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 151176.03 examples/s]
+Generating train split:   0%|          | 0/120 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 120/120 [00:00<00:00, 10368.04 examples/s]
+Generating test split:   0%|          | 0/257 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 257/257 [00:00<00:00, 37666.37 examples/s]
+Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 8670.92 examples/s]
+Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 1382.17 examples/s]
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split:  33%|███▎      | 4000/12032 [00:00<00:00, 32550.32 examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 55425.14 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 8462.84 examples/s]
+[2026-12-09T23:53:07+00:00] [STAGE0] Running G0 unit/integrity checks, G4 sticking audit, and G7 P5 backpressure test | load=4.81 3.99 3.60 2/760 2733469 ext_contam=True
+[2026-12-09T23:53:14+00:00] [STAGE0_DONE] G0=PASA G4_audit=PASA G7=PASA | load=5.79 4.20 3.68 11/756 2733691 ext_contam=True
+{
+  "ts_utc": "2026-12-09T23:53:14+00:00",
+  "load": {
+    "loadavg": "5.79 4.20 3.68 11/756 2733690",
+    "foreign_procs_gt_50pct": [
+      {
+        "pid": 2707096,
+        "user": "rafa",
+        "pcpu": 98.2,
+        "comm": "python"
+      }
+    ],
+    "external_load_contaminated": true
+  },
+  "G0": {
+    "checks": {
+      "prereg_v0_1_sha": true,
+      "spec_v0_1_sha": true,
+      "gsm8k_partitions_disjoint": true,
+      "mbpp_partitions_disjoint": true,
+      "mmlu_partitions_disjoint": true,
+      "verify_gsm8k_gold_pass": true,
+      "verify_gsm8k_wrong_fail": true,
+      "verify_mbpp_gold_pass": true,
+      "verify_mbpp_broken_fail": true,
+      "verify_mbpp_blocks_socket": true,
+      "sr_neg_extreme_no_sign_flip": true,
+      "page_hinkley_non_degenerate": true,
+      "lora_exact_counts_366592": true,
+      "post_adamw_inactive_bitwise_frozen_and_active_214528": true
+    },
+    "verdict": "PASA"
+  },
+  "G4_controlled_audit": {
+    "N_coords": 366592,
+    "w0_bf16": 0.050048828125,
+    "ulp_w0": 0.000244140625,
+    "alpha": 1e-07,
+    "steps": 500,
+    "expected_delta": 4.9999999999999996e-05,
+    "r_stick_rtn_pct": 100.0,
+    "r_stick_master_pct": 0.0,
+    "mean_delta_sr": 5.002461330150254e-05,
+    "abs_err_sr": 2.4613301502545088e-08,
+    "bound_3sigma": 6.048390456180838e-07,
+    "verdict": "PASA"
+  },
+  "G7_backpressure": {
+    "m_base_bytes": 1977597440,
+    "m_lora_state_bytes": 25763512,
+    "m_train_act_bytes": 134217728,
+    "m_kv_sim_bytes": 201326592,
+    "m_budget_bytes": 2271796408,
+    "m_kv_sim_ge_m_train_act": true,
+    "steps_during_pause": 0,
+    "steps_after_resume": 2,
+    "kv_evictions": 0,
+    "events": [
+      {
+        "event": "backpressure_paused",
+        "tag": "iter_0",
+        "m_kv_bytes": 201326592,
+        "headroom_bytes": 67108864,
+        "required_bytes": 134217728
+      },
+      {
+        "event": "backpressure_resumed",
+        "tag": "iter_3",
+        "m_kv_bytes": 0,
+        "headroom_bytes": 268435456,
+        "required_bytes": 134217728
+      }
+    ],
+    "verdict": "PASA"
+  }
+}
+[2026-12-09T23:53:54+00:00] [INIT] Loading Qwen/Qwen2.5-0.5B-Instruct and frozen datasets (OMP=8) | load=5.16 4.24 3.71 5/742 2734740 ext_contam=True
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 77/290 [00:00<00:00, 764.28it/s]Loading weights:  53%|█████▎    | 154/290 [00:00<00:00, 763.60it/s]Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 701.14it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 703.69it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-09T23:54:05+00:00] [STAGE0] Loaded cached Stage 0: G0=PASA G4=PASA G7=PASA | load=5.71 4.41 3.78 9/746 2735041 ext_contam=True
+[2026-12-09T23:54:05+00:00] [BASE_PROBS] Computing immutable base p_0 distributions on D_canary (16x96) and D_probe (16x128) | load=5.71 4.41 3.78 4/746 2735045 ext_contam=True
+[2026-12-09T23:54:48+00:00] [B0] Evaluating frozen base B0 on 100 D1 (192 tok) + 100 D2 (160 tok) + 100 MMLU-Pro | load=9.94 5.62 4.21 5/773 2736125 ext_contam=True
+[2026-12-10T00:10:55+00:00] [B0] B0 D1 GSM8K done: 7.0% (mean_tok=191.78) | load=14.87 14.68 11.18 18/776 2765763 ext_contam=False
+[2026-12-10T00:26:01+00:00] [B0] B0 D2 MBPP done: 29.0% (mean_tok=128.93) | load=13.22 13.40 12.44 3/732 2797862 ext_contam=True
+[2026-12-10T00:32:30+00:00] [B0_DONE] B0 complete in 37.7m | dom=18.00% (D1=7.0%, D2=29.0%) gen=16.0% | load=10.98 11.84 12.01 3/740 2806229 ext_contam=True
+[2026-12-10T00:32:30+00:00] [G5] Starting two-process OS Gate G5 benchmark (B0, B3a, B2) on CPUs 0-7 | load=10.98 11.84 12.01 3/740 2806230 ext_contam=True
+[2026-12-10T00:32:30+00:00] [G5] Launching G5 foreground process for B0 (CPUs 0-3 nice 10) | load=10.98 11.84 12.01 10/740 2806231 ext_contam=True
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:09,  4.18it/s]Loading weights:  50%|█████     | 146/290 [00:00<00:00, 542.21it/s]Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 485.30it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 446.64it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/mnt/datos/cerebros/neon/trabajo/cawi_venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[G5 B0] p50=147.3ms p99=158.893ms overlap_steps=0 overlap_commits=0 ext_contam=True
+[2026-12-10T00:39:15+00:00] [G5] Launching G5 foreground process for B3a (CPUs 0-3 nice 10 + bg CPUs 4-7 nice 15) | load=5.97 7.50 9.87 2/738 2815126 ext_contam=True
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  21%|██▏       | 62/290 [00:00<00:00, 619.46it/s]Loading weights:  43%|████▎     | 124/290 [00:00<00:00, 506.21it/s]Loading weights:  61%|██████    | 176/290 [00:00<00:00, 464.18it/s]Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 479.39it/s]Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 479.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 504.03it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:28,  3.25it/s]Loading weights:  47%|████▋     | 135/290 [00:00<00:00, 377.94it/s]Loading weights:  66%|██████▌   | 192/290 [00:00<00:00, 340.50it/s]Loading weights:  81%|████████▏ | 236/290 [00:00<00:00, 325.14it/s]Loading weights:  96%|█████████▌| 279/290 [00:00<00:00, 335.06it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 314.87it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/mnt/datos/cerebros/neon/trabajo/cawi_venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[G5 B3a] p50=151.356ms p99=237.872ms overlap_steps=59 overlap_commits=15 ext_contam=True
+[2026-12-10T00:46:25+00:00] [G5] Launching G5 foreground process for B2 (CPUs 0-3 nice 10) | load=14.32 12.40 11.23 4/742 2825130 ext_contam=True
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:12,  4.00it/s]Loading weights:  51%|█████     | 147/290 [00:00<00:00, 533.28it/s]Loading weights:  80%|████████  | 233/290 [00:00<00:00, 415.00it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 404.71it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/mnt/datos/cerebros/neon/trabajo/cawi_venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[G5 B2] p50=149.423ms p99=158.434ms overlap_steps=0 overlap_commits=0 ext_contam=True
+[2026-12-10T00:54:22+00:00] [G5_DONE] G5=FALLA delta_B3a=+49.71% delta_B2=-0.29% overlap=59steps/15commits contam=True | load=6.73 8.61 9.84 1/738 2836656 ext_contam=False
+[2026-12-10T00:54:22+00:00] [B3a_s101] Starting B3a seed=101 (120 online tasks + t_shock=90) | load=6.73 8.61 9.84 3/738 2836657 ext_contam=False
+[2026-12-10T00:55:29+00:00] [B3a_s101] Anchor Fisher computed (25344 channels, 101376 B) | load=11.59 9.62 10.11 1/740 2837936 ext_contam=False
+[2026-12-10T01:05:48+00:00] [B3a_s101] Stream t=20/120 | rev=0 acc_ok=(D1:1, D2:0) self=1 ref=19 | load=14.17 12.28 11.24 11/728 2851153 ext_contam=False
+[2026-12-10T01:17:28+00:00] [B3a_s101] Stream t=40/120 | rev=0 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=12.20 12.26 11.81 3/740 2865252 ext_contam=False
+[2026-12-10T01:27:28+00:00] [B3a_s101] Stream t=60/120 | rev=0 acc_ok=(D1:8, D2:0) self=8 ref=52 | load=11.10 11.62 11.75 10/737 2876552 ext_contam=False
+[2026-12-10T01:28:35+00:00] [B3a_s101] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=11.21 11.51 11.70 1/726 2877687 ext_contam=False
+[2026-12-10T01:44:05+00:00] [B3a_s101] Mid-stream R_{1,1}=7.0% | rev=0 | load=13.63 12.36 12.08 8/729 2895480 ext_contam=False
+[2026-12-10T01:51:55+00:00] [B3a_s101] Stream t=80/120 | rev=0 acc_ok=(D1:8, D2:5) self=13 ref=67 | load=12.32 12.66 12.33 2/741 2904714 ext_contam=False
+[2026-12-10T01:57:11+00:00] [B3a_s101] Injecting controlled t_shock=90 burst (8 corrupted items) | load=10.91 11.70 11.99 3/728 2910683 ext_contam=False
+[2026-12-10T01:58:23+00:00] [B3a_s101] Post-shock decision=REJECTED_PRECOMMIT kl_canary=3.3e-05 | load=12.56 12.00 12.07 1/734 2912090 ext_contam=False
+[2026-12-10T02:02:20+00:00] [B3a_s101] Stream t=100/120 | rev=0 acc_ok=(D1:8, D2:11) self=19 ref=81 | load=12.11 12.29 12.19 2/729 2916588 ext_contam=False
+[2026-12-10T02:09:54+00:00] [B3a_s101] Stream t=120/120 | rev=0 acc_ok=(D1:8, D2:16) self=24 ref=96 | load=9.59 10.58 11.44 1/740 2925385 ext_contam=False
+[2026-12-10T02:11:50+00:00] [B3a_s101] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=8.75 9.98 11.12 1/734 2927419 ext_contam=False
+[2026-12-10T02:47:05+00:00] [B3a_s101_DONE] Done in 112.7m | dom=18.00% (D1=7.0%, D2=29.0%) BWT=+0.00 gen=16.0% KL_can=0.0000 | load=9.86 9.89 9.97 2/689 2966079 ext_contam=False
+[2026-12-10T02:47:05+00:00] [B3a_s202] Starting B3a seed=202 (120 online tasks + t_shock=90) | load=9.86 9.89 9.97 1/689 2966080 ext_contam=False
+[2026-12-10T02:48:12+00:00] [B3a_s202] Anchor Fisher computed (25344 channels, 101376 B) | load=10.27 9.94 9.98 4/693 2967201 ext_contam=True
+[2026-12-10T02:58:31+00:00] [B3a_s202] Stream t=20/120 | rev=0 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=14.42 11.71 10.69 14/782 2978192 ext_contam=True
+[2026-12-10T03:10:48+00:00] [B3a_s202] Stream t=40/120 | rev=0 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=13.56 13.35 12.22 4/698 2991565 ext_contam=True
+[2026-12-10T03:16:06+00:00] [INIT] Loading Qwen/Qwen2.5-0.5B-Instruct and frozen datasets (OMP=8) | load=13.02 14.21 13.00 3/697 2996956 ext_contam=True
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  29%|██▊       | 83/290 [00:00<00:00, 822.98it/s]Loading weights:  57%|█████▋    | 166/290 [00:00<00:00, 780.30it/s]Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 765.55it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 789.47it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-10T03:16:16+00:00] [STAGE0] Running G0 unit/integrity checks, G4 sticking audit, and G7 P5 backpressure test | load=11.71 13.89 12.91 5/706 2997207 ext_contam=True
+[2026-12-10T03:16:22+00:00] [STAGE0_DONE] G0=PASA G4_audit=PASA G7=PASA | load=11.17 13.70 12.86 15/707 2997310 ext_contam=True
+{
+  "ts_utc": "2026-12-10T03:16:22+00:00",
+  "load": {
+    "loadavg": "11.17 13.70 12.86 29/707 2997309",
+    "foreign_procs_gt_50pct": [
+      {
+        "pid": 2996484,
+        "user": "forja",
+        "pcpu": 99.9,
+        "comm": "python3"
+      },
+      {
+        "pid": 2997053,
+        "user": "forja",
+        "pcpu": 99.7,
+        "comm": "python3"
+      },
+      {
+        "pid": 2997298,
+        "user": "aether",
+        "pcpu": 77.5,
+        "comm": "systemd"
+      }
+    ],
+    "external_load_contaminated": true
+  },
+  "G0": {
+    "checks": {
+      "prereg_v0_1_sha": true,
+      "spec_v0_1_sha": true,
+      "gsm8k_partitions_disjoint": true,
+      "mbpp_partitions_disjoint": true,
+      "mmlu_partitions_disjoint": true,
+      "verify_gsm8k_gold_pass": true,
+      "verify_gsm8k_wrong_fail": true,
+      "verify_mbpp_gold_pass": true,
+      "verify_mbpp_broken_fail": true,
+      "verify_mbpp_blocks_socket": true,
+      "sr_neg_extreme_no_sign_flip": true,
+      "page_hinkley_non_degenerate": true,
+      "lora_exact_counts_366592": true,
+      "adapter_delta_norm_zero_at_init": true,
+      "post_adamw_inactive_bitwise_frozen_and_active_214528": true
+    },
+    "verdict": "PASA"
+  },
+  "G4_controlled_audit": {
+    "N_coords": 366592,
+    "w0_bf16": 0.050048828125,
+    "ulp_w0": 0.000244140625,
+    "alpha": 1e-07,
+    "steps": 500,
+    "expected_delta": 4.9999999999999996e-05,
+    "r_stick_rtn_pct": 100.0,
+    "r_stick_master_pct": 0.0,
+    "mean_delta_sr": 5.002461330150254e-05,
+    "abs_err_sr": 2.4613301502545088e-08,
+    "bound_3sigma": 6.048390456180838e-07,
+    "verdict": "PASA"
+  },
+  "G7_backpressure": {
+    "m_base_bytes": 1977597440,
+    "m_lora_state_bytes": 25763512,
+    "m_train_act_bytes": 134217728,
+    "m_kv_sim_bytes": 201326592,
+    "m_budget_bytes": 2271796408,
+    "m_kv_sim_ge_m_train_act": true,
+    "steps_during_pause": 0,
+    "steps_after_resume": 2,
+    "kv_evictions": 0,
+    "events": [
+      {
+        "event": "backpressure_paused",
+        "tag": "iter_0",
+        "m_kv_bytes": 201326592,
+        "headroom_bytes": 67108864,
+        "required_bytes": 134217728
+      },
+      {
+        "event": "backpressure_resumed",
+        "tag": "iter_3",
+        "m_kv_bytes": 0,
+        "headroom_bytes": 268435456,
+        "required_bytes": 134217728
+      }
+    ],
+    "verdict": "PASA"
+  }
+}
+[2026-12-10T03:16:32+00:00] [INIT] Loading Qwen/Qwen2.5-0.5B-Instruct and frozen datasets (OMP=8) | load=10.51 13.52 12.80 3/700 2997511 ext_contam=True
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  30%|███       | 88/290 [00:00<00:00, 859.75it/s]Loading weights:  60%|██████    | 174/290 [00:00<00:00, 784.45it/s]Loading weights:  87%|████████▋ | 253/290 [00:00<00:00, 760.07it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 789.93it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-10T03:16:42+00:00] [STAGE0] Loaded cached Stage 0: G0=PASA G4=PASA G7=PASA | load=9.51 13.21 12.71 3/708 2997699 ext_contam=True
+[2026-12-10T03:16:42+00:00] [BASE_PROBS] Computing immutable base p_0 distributions on D_canary (16x96) and D_probe (16x128) | load=9.23 13.09 12.67 5/708 2997725 ext_contam=True
+[2026-12-10T03:17:28+00:00] [B0] Loaded cached B0: dom=18.0% gen=16.0% | load=13.05 13.54 12.85 4/729 2998678 ext_contam=True
+[2026-12-10T03:17:28+00:00] [G5] Loaded cached G5: FALLA delta_B3a=+49.71% | load=13.05 13.54 12.85 3/729 2998679 ext_contam=True
+[2026-12-10T03:17:28+00:00] [B3a_s101] Starting B3a seed=101 (120 online tasks + t_shock=90) | load=13.05 13.54 12.85 3/729 2998680 ext_contam=True
+[2026-12-10T03:18:39+00:00] [B3a_s101] Anchor Fisher computed (25344 channels, 101376 B) | load=14.65 13.89 13.01 5/715 2999915 ext_contam=True
+[2026-12-10T03:29:34+00:00] [B3a_s101] Stream t=20/120 | rev=2 acc_ok=(D1:1, D2:0) self=1 ref=19 | load=14.40 14.58 13.82 16/713 3010892 ext_contam=True
+[2026-12-10T03:41:53+00:00] [B3a_s101] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=14.95 15.79 15.02 3/710 3023332 ext_contam=True
+[2026-12-10T03:52:41+00:00] [B3a_s101] Stream t=60/120 | rev=7 acc_ok=(D1:8, D2:0) self=8 ref=52 | load=12.98 13.62 14.38 14/714 3034254 ext_contam=True
+[2026-12-10T03:53:51+00:00] [B3a_s101] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=13.71 13.70 14.35 4/720 3035499 ext_contam=True
+[2026-12-10T04:10:53+00:00] [B3a_s101] Mid-stream R_{1,1}=8.0% | rev=8 | load=14.09 14.79 14.70 13/722 3052708 ext_contam=True
+[2026-12-10T04:19:24+00:00] [B3a_s101] Stream t=80/120 | rev=10 acc_ok=(D1:8, D2:5) self=13 ref=67 | load=13.92 14.36 14.58 7/713 3061303 ext_contam=True
+[2026-12-10T04:24:46+00:00] [B3a_s101] Injecting controlled t_shock=90 burst (8 corrupted items) | load=10.85 13.10 14.05 1/769 3068877 ext_contam=False
+[2026-12-10T04:25:57+00:00] [B3a_s101] Post-shock decision=COMMITTED kl_canary=0.000232 | load=9.99 12.41 13.74 3/776 3070750 ext_contam=False
+[2026-12-10T04:29:56+00:00] [B3a_s101] Stream t=100/120 | rev=14 acc_ok=(D1:8, D2:11) self=19 ref=81 | load=10.23 11.57 13.12 1/782 3076236 ext_contam=False
+[2026-12-10T04:37:21+00:00] [B3a_s101] Stream t=120/120 | rev=16 acc_ok=(D1:8, D2:16) self=24 ref=96 | load=13.42 13.76 13.69 4/775 3087391 ext_contam=True
+[2026-12-10T04:39:24+00:00] [B3a_s101] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=16.09 14.47 13.94 15/795 3089777 ext_contam=True
+[2026-12-10T05:24:04+00:00] [B3a_s101_DONE] Done in 126.6m | dom=20.50% (D1=10.0%, D2=31.0%) BWT=+2.00 gen=16.0% KL_can=0.0004 | load=16.07 18.35 19.33 4/780 3155807 ext_contam=True
+[2026-12-10T05:24:04+00:00] [B3a_s202] Starting B3a seed=202 (120 online tasks + t_shock=90) | load=16.07 18.35 19.33 4/781 3155809 ext_contam=True
+[2026-12-10T05:25:13+00:00] [B3a_s202] Anchor Fisher computed (25344 channels, 101376 B) | load=20.60 19.37 19.62 7/782 3157664 ext_contam=True
+[2026-12-10T05:36:09+00:00] [B3a_s202] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=15.77 18.23 19.06 14/777 3173474 ext_contam=True
+[2026-12-10T05:47:53+00:00] [B3a_s202] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=12.49 14.84 17.06 1/777 3190678 ext_contam=False
+[2026-12-10T05:57:48+00:00] [B3a_s202] Stream t=60/120 | rev=7 acc_ok=(D1:12, D2:0) self=12 ref=48 | load=11.87 11.87 14.34 18/764 3204927 ext_contam=True
+[2026-12-10T05:58:54+00:00] [B3a_s202] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=11.31 11.84 14.16 7/775 3206687 ext_contam=True
+[2026-12-10T06:14:54+00:00] [B3a_s202] Mid-stream R_{1,1}=8.0% | rev=8 | load=10.23 11.10 12.23 11/776 3229221 ext_contam=False
+[2026-12-10T06:22:52+00:00] [B3a_s202] Stream t=80/120 | rev=10 acc_ok=(D1:12, D2:7) self=19 ref=61 | load=8.63 10.10 11.47 4/781 3240278 ext_contam=False
+[2026-12-10T06:27:51+00:00] [B3a_s202] Injecting controlled t_shock=90 burst (8 corrupted items) | load=11.12 10.41 11.18 4/772 3246802 ext_contam=False
+[2026-12-10T06:29:02+00:00] [B3a_s202] Post-shock decision=COMMITTED kl_canary=0.000278 | load=10.23 10.31 11.09 2/772 3248619 ext_contam=False
+[2026-12-10T06:33:14+00:00] [B3a_s202] Stream t=100/120 | rev=14 acc_ok=(D1:12, D2:12) self=24 ref=76 | load=9.93 10.35 10.92 2/770 3255182 ext_contam=False
+[2026-12-10T10:02:23+00:00] [INIT] Loading Qwen/Qwen2.5-0.5B-Instruct and frozen datasets (OMP=8) | load=1.44 1.47 0.70 8/710 10345 ext_contam=False
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<06:25,  1.33s/it]Loading weights:  38%|███▊      | 111/290 [00:01<00:01, 106.63it/s]Loading weights:  60%|█████▉    | 173/290 [00:01<00:00, 118.42it/s]Loading weights:  73%|███████▎  | 213/290 [00:02<00:00, 118.55it/s]Loading weights:  83%|████████▎ | 242/290 [00:02<00:00, 121.43it/s]Loading weights:  92%|█████████▏| 266/290 [00:02<00:00, 126.38it/s]Loading weights:  99%|█████████▉| 287/290 [00:02<00:00, 128.45it/s]Loading weights: 100%|██████████| 290/290 [00:02<00:00, 105.03it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-10T10:02:37+00:00] [STAGE0] Loaded cached Stage 0: G0=PASA G4=PASA G7=PASA | load=1.63 1.51 0.72 4/719 10865 ext_contam=False
+[2026-12-10T10:02:37+00:00] [BASE_PROBS] Computing immutable base p_0 distributions on D_canary (16x96) and D_probe (16x128) | load=1.63 1.51 0.72 2/719 10866 ext_contam=False
+[2026-12-10T10:03:20+00:00] [B0] Loaded cached B0: dom=18.0% gen=16.0% | load=6.24 2.75 1.18 3/740 12076 ext_contam=False
+[2026-12-10T10:03:20+00:00] [G5] Loaded cached G5: FALLA delta_B3a=+49.71% | load=6.24 2.75 1.18 5/737 12077 ext_contam=False
+[2026-12-10T10:03:20+00:00] [B3a_s101] Loaded cached B3a seed=101: dom=20.5% | load=6.24 2.75 1.18 2/737 12078 ext_contam=False
+[2026-12-10T10:03:20+00:00] [B3a_s202] Starting B3a seed=202 (120 online tasks + t_shock=90) | load=6.24 2.75 1.18 1/737 12079 ext_contam=False
+[2026-12-10T10:04:30+00:00] [B3a_s202] Anchor Fisher computed (25344 channels, 101376 B) | load=10.78 4.87 2.03 2/716 13875 ext_contam=False
+[2026-12-10T10:14:45+00:00] [B3a_s202] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=13.61 10.78 6.44 8/716 28051 ext_contam=False
+[2026-12-10T10:26:25+00:00] [B3a_s202] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=13.30 12.66 9.89 5/711 42799 ext_contam=True
+[2026-12-10T10:36:15+00:00] [B3a_s202] Stream t=60/120 | rev=7 acc_ok=(D1:12, D2:0) self=12 ref=48 | load=11.57 11.42 10.44 10/715 56400 ext_contam=False
+[2026-12-10T10:37:21+00:00] [B3a_s202] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=10.63 11.17 10.42 1/717 58126 ext_contam=False
+[2026-12-10T10:52:50+00:00] [B3a_s202] Mid-stream R_{1,1}=8.0% | rev=8 | load=11.38 12.16 11.60 9/719 79002 ext_contam=False
+[2026-12-10T11:00:44+00:00] [B3a_s202] Stream t=80/120 | rev=10 acc_ok=(D1:12, D2:7) self=19 ref=61 | load=10.93 10.76 11.06 3/715 89582 ext_contam=False
+[2026-12-10T11:05:41+00:00] [B3a_s202] Injecting controlled t_shock=90 burst (8 corrupted items) | load=9.48 10.32 10.83 1/698 96372 ext_contam=True
+[2026-12-10T11:06:52+00:00] [B3a_s202] Post-shock decision=COMMITTED kl_canary=0.000278 | load=9.08 9.99 10.67 3/707 97501 ext_contam=True
+[2026-12-10T11:10:55+00:00] [B3a_s202] Stream t=100/120 | rev=14 acc_ok=(D1:12, D2:12) self=24 ref=76 | load=8.82 9.43 10.28 3/695 103058 ext_contam=False
+[2026-12-10T11:18:31+00:00] [B3a_s202] Stream t=120/120 | rev=16 acc_ok=(D1:12, D2:19) self=31 ref=89 | load=10.42 9.84 10.12 1/699 112790 ext_contam=False
+[2026-12-10T11:20:26+00:00] [B3a_s202] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=10.54 10.07 10.18 6/695 115602 ext_contam=False
+[2026-12-10T11:56:27+00:00] [B3a_s202_DONE] Done in 113.1m | dom=20.00% (D1=9.0%, D2=31.0%) BWT=+1.00 gen=16.0% KL_can=0.0005 | load=10.53 10.55 10.45 2/698 161313 ext_contam=False
+[2026-12-10T11:56:27+00:00] [B3a_s303] Starting B3a seed=303 (120 online tasks + t_shock=90) | load=10.53 10.55 10.45 2/698 161314 ext_contam=False
+[2026-12-10T11:57:33+00:00] [B3a_s303] Anchor Fisher computed (25344 channels, 101376 B) | load=10.50 10.56 10.46 1/702 162452 ext_contam=False
+[2026-12-10T12:07:45+00:00] [B3a_s303] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=10.13 10.52 10.57 8/705 175635 ext_contam=False
+[2026-12-10T12:19:13+00:00] [B3a_s303] Stream t=40/120 | rev=5 acc_ok=(D1:9, D2:0) self=9 ref=31 | load=10.95 11.20 10.92 4/707 190205 ext_contam=False
+[2026-12-10T12:29:04+00:00] [B3a_s303] Stream t=60/120 | rev=7 acc_ok=(D1:14, D2:0) self=14 ref=46 | load=11.06 11.51 11.34 9/701 201955 ext_contam=False
+[2026-12-10T12:30:19+00:00] [B3a_s303] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=11.57 11.64 11.41 3/706 203196 ext_contam=False
+[2026-12-10T12:46:00+00:00] [B3a_s303] Mid-stream R_{1,1}=8.0% | rev=8 | load=10.80 10.89 11.17 10/695 222507 ext_contam=False
+[2026-12-10T12:53:33+00:00] [B3a_s303] Stream t=80/120 | rev=10 acc_ok=(D1:14, D2:4) self=18 ref=62 | load=9.59 10.36 10.81 3/701 231772 ext_contam=False
+[2026-12-10T12:58:40+00:00] [B3a_s303] Injecting controlled t_shock=90 burst (8 corrupted items) | load=10.08 10.27 10.66 3/701 237665 ext_contam=False
+[2026-12-10T12:59:53+00:00] [B3a_s303] Post-shock decision=COMMITTED kl_canary=0.000272 | load=12.58 11.02 10.89 3/699 239439 ext_contam=False
+[2026-12-10T13:03:54+00:00] [B3a_s303] Stream t=100/120 | rev=14 acc_ok=(D1:14, D2:11) self=25 ref=75 | load=11.32 11.03 10.92 2/700 243882 ext_contam=True
+[2026-12-10T13:11:09+00:00] [B3a_s303] Stream t=120/120 | rev=16 acc_ok=(D1:14, D2:15) self=29 ref=91 | load=9.84 10.42 10.70 5/702 252799 ext_contam=False
+[2026-12-10T13:12:57+00:00] [B3a_s303] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=10.47 10.50 10.70 2/697 254666 ext_contam=False
+[2026-12-10T13:48:13+00:00] [B3a_s303_DONE] Done in 111.8m | dom=20.00% (D1=9.0%, D2=31.0%) BWT=+1.00 gen=16.0% KL_can=0.0004 | load=8.71 8.86 9.81 2/713 296189 ext_contam=True
+[2026-12-10T13:48:13+00:00] [B2_s101] Starting B2 seed=101 (120 online tasks + t_shock=90) | load=8.71 8.86 9.81 2/726 296207 ext_contam=False
+[2026-12-10T13:58:03+00:00] [B2_s101] Stream t=20/120 | rev=2 acc_ok=(D1:1, D2:0) self=1 ref=19 | load=9.03 9.25 9.60 25/708 307913 ext_contam=True
+[2026-12-10T14:09:09+00:00] [B2_s101] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=9.40 9.76 9.72 2/694 320891 ext_contam=False
+[2026-12-10T14:18:56+00:00] [B2_s101] Stream t=60/120 | rev=7 acc_ok=(D1:8, D2:0) self=8 ref=52 | load=10.20 10.35 10.09 9/699 331838 ext_contam=False
+[2026-12-10T14:19:59+00:00] [B2_s101] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=10.02 10.27 10.08 2/705 333075 ext_contam=True
+[2026-12-10T14:35:28+00:00] [B2_s101] Mid-stream R_{1,1}=9.0% | rev=8 | load=12.19 12.41 11.39 8/698 351019 ext_contam=False
+[2026-12-10T14:43:06+00:00] [B2_s101] Stream t=80/120 | rev=10 acc_ok=(D1:8, D2:4) self=12 ref=68 | load=9.64 10.66 10.93 4/703 359792 ext_contam=True
+[2026-12-10T14:48:08+00:00] [B2_s101] Injecting controlled t_shock=90 burst (8 corrupted items) | load=10.72 10.70 10.86 10/712 366314 ext_contam=False
+[2026-12-10T14:49:13+00:00] [B2_s101] Post-shock decision=COMMITTED_UNGATED kl_canary=0.000552 | load=10.74 10.68 10.83 4/719 367885 ext_contam=True
+[2026-12-10T14:53:26+00:00] [B2_s101] Stream t=100/120 | rev=14 acc_ok=(D1:8, D2:10) self=18 ref=82 | load=14.75 12.57 11.53 4/720 373002 ext_contam=True
+[2026-12-10T15:02:21+00:00] [B2_s101] Stream t=120/120 | rev=16 acc_ok=(D1:8, D2:17) self=25 ref=95 | load=13.38 12.64 12.01 2/721 384754 ext_contam=True
+[2026-12-10T15:04:16+00:00] [B2_s101] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=12.67 12.75 12.14 4/724 387264 ext_contam=True
+[2026-12-10T15:47:28+00:00] [B2_s101_DONE] Done in 119.2m | dom=20.50% (D1=10.0%, D2=31.0%) BWT=+1.00 gen=16.0% KL_can=0.0010 | load=13.74 12.40 12.28 5/723 440839 ext_contam=True
+[2026-12-10T15:47:28+00:00] [B2_s202] Starting B2 seed=202 (120 online tasks + t_shock=90) | load=13.74 12.40 12.28 3/735 440852 ext_contam=True
+[2026-12-10T15:57:46+00:00] [B2_s202] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=14.00 14.41 13.39 16/740 453445 ext_contam=True
+[2026-12-10T16:09:07+00:00] [B2_s202] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=13.72 15.29 14.52 3/718 467936 ext_contam=False
+[2026-12-10T16:18:41+00:00] [B2_s202] Stream t=60/120 | rev=7 acc_ok=(D1:12, D2:0) self=12 ref=48 | load=10.96 11.53 12.89 9/711 479316 ext_contam=False
+[2026-12-10T16:19:43+00:00] [B2_s202] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=11.51 11.61 12.83 5/721 480678 ext_contam=True
+[2026-12-10T16:35:24+00:00] [B2_s202] Mid-stream R_{1,1}=8.0% | rev=8 | load=12.16 12.09 12.19 10/715 499369 ext_contam=False
+[2026-12-10T16:42:52+00:00] [B2_s202] Stream t=80/120 | rev=10 acc_ok=(D1:12, D2:7) self=19 ref=61 | load=10.33 10.77 11.50 3/718 508195 ext_contam=False
+[2026-12-10T16:47:13+00:00] [B2_s202] Injecting controlled t_shock=90 burst (8 corrupted items) | load=10.69 10.68 11.28 8/723 513506 ext_contam=False
+[2026-12-10T16:48:18+00:00] [B2_s202] Post-shock decision=COMMITTED_UNGATED kl_canary=0.000743 | load=10.46 10.61 11.22 1/721 514579 ext_contam=False
+[2026-12-10T16:51:38+00:00] [B2_s202] Stream t=100/120 | rev=14 acc_ok=(D1:12, D2:13) self=25 ref=75 | load=9.95 10.29 10.97 5/715 518534 ext_contam=False
+[2026-12-10T16:59:02+00:00] [B2_s202] Stream t=120/120 | rev=16 acc_ok=(D1:12, D2:21) self=33 ref=87 | load=9.84 10.03 10.59 1/720 527337 ext_contam=False
+[2026-12-10T17:00:50+00:00] [B2_s202] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=9.19 9.81 10.45 2/728 529558 ext_contam=False
+[2026-12-10T17:35:44+00:00] [B2_s202_DONE] Done in 108.3m | dom=22.00% (D1=11.0%, D2=33.0%) BWT=+3.00 gen=16.0% KL_can=0.0015 | load=11.15 10.66 10.27 3/718 570361 ext_contam=False
+[2026-12-10T17:35:44+00:00] [B2_s303] Starting B2 seed=303 (120 online tasks + t_shock=90) | load=11.15 10.66 10.27 3/718 570362 ext_contam=False
+[2026-12-10T17:45:35+00:00] [B2_s303] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=10.41 10.35 10.28 15/723 581794 ext_contam=False
+[2026-12-10T17:56:39+00:00] [B2_s303] Stream t=40/120 | rev=5 acc_ok=(D1:9, D2:0) self=9 ref=31 | load=10.48 10.19 10.14 1/715 594437 ext_contam=False
+[2026-12-10T18:06:12+00:00] [B2_s303] Stream t=60/120 | rev=7 acc_ok=(D1:13, D2:0) self=13 ref=47 | load=9.89 10.07 10.10 10/714 605536 ext_contam=False
+[2026-12-10T18:07:18+00:00] [B2_s303] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=9.56 9.94 10.05 9/720 606823 ext_contam=False
+[2026-12-10T18:22:38+00:00] [B2_s303] Mid-stream R_{1,1}=9.0% | rev=8 | load=9.93 9.84 9.98 9/714 624448 ext_contam=False
+[2026-12-10T18:30:01+00:00] [B2_s303] Stream t=80/120 | rev=10 acc_ok=(D1:13, D2:4) self=17 ref=63 | load=10.15 9.81 9.88 1/719 632973 ext_contam=False
+[2026-12-10T18:34:59+00:00] [B2_s303] Injecting controlled t_shock=90 burst (8 corrupted items) | load=10.52 9.77 9.81 10/718 638959 ext_contam=False
+[2026-12-10T18:36:04+00:00] [B2_s303] Post-shock decision=COMMITTED_UNGATED kl_canary=0.000649 | load=9.90 9.72 9.78 2/717 640183 ext_contam=False
+[2026-12-10T18:39:55+00:00] [B2_s303] Stream t=100/120 | rev=14 acc_ok=(D1:13, D2:10) self=23 ref=77 | load=10.09 9.77 9.77 1/713 644432 ext_contam=False
+[2026-12-10T18:46:54+00:00] [B2_s303] Stream t=120/120 | rev=16 acc_ok=(D1:13, D2:14) self=27 ref=93 | load=9.51 9.45 9.61 2/719 652360 ext_contam=False
+[2026-12-10T18:48:37+00:00] [B2_s303] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=11.32 9.89 9.74 1/710 654353 ext_contam=False
+[2026-12-10T19:23:57+00:00] [B2_s303_DONE] Done in 108.2m | dom=21.00% (D1=10.0%, D2=32.0%) BWT=+1.00 gen=16.0% KL_can=0.0012 | load=9.67 10.22 10.35 1/713 695696 ext_contam=False
+[2026-12-10T19:23:57+00:00] [B1_s101] Starting B1 seed=101 (120 online tasks + t_shock=90) | load=9.67 10.22 10.35 2/713 695697 ext_contam=False
+Traceback (most recent call last):
+  File "/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py", line 1239, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py", line 1217, in main
+    r = run_adaptive_baseline(
+        baseline=baseline,
+    ...<9 lines>...
+        base_probe_probs=base_probe_probs,
+    )
+  File "/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py", line 865, in run_adaptive_baseline
+    run_commit_window(f"t_{t}", queue)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/datos/cerebros/neon/trabajo/cawi_v0min/run_cawi_v0min.py", line 630, in run_commit_window
+    loss.backward()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/datos/cerebros/neon/trabajo/cawi_venv/lib/python3.14/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/datos/cerebros/neon/trabajo/cawi_venv/lib/python3.14/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/datos/cerebros/neon/trabajo/cawi_venv/lib/python3.14/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn
+[2026-12-10T19:40:08+00:00] [INIT] Loading Qwen/Qwen2.5-0.5B-Instruct and frozen datasets (OMP=8) | load=1.43 1.95 5.16 1/728 716867 ext_contam=False
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  30%|███       | 87/290 [00:00<00:00, 834.79it/s]Loading weights:  59%|█████▉    | 171/290 [00:00<00:00, 781.86it/s]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 781.37it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 806.13it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-10T19:40:18+00:00] [STAGE0] Loaded cached Stage 0: G0=PASA G4=PASA G7=PASA | load=1.44 1.93 5.12 2/764 717158 ext_contam=True
+[2026-12-10T19:40:18+00:00] [BASE_PROBS] Computing immutable base p_0 distributions on D_canary (16x96) and D_probe (16x128) | load=1.44 1.93 5.12 2/744 717161 ext_contam=False
+[2026-12-10T19:40:59+00:00] [B0] Loaded cached B0: dom=18.0% gen=16.0% | load=5.39 2.87 5.30 1/743 718057 ext_contam=False
+[2026-12-10T19:40:59+00:00] [G5] Loaded cached G5: FALLA delta_B3a=+49.71% | load=5.39 2.87 5.30 1/743 718058 ext_contam=False
+[2026-12-10T19:40:59+00:00] [B3a_s101] Loaded cached B3a seed=101: dom=20.5% | load=5.39 2.87 5.30 2/743 718059 ext_contam=False
+[2026-12-10T19:41:00+00:00] [B3a_s202] Loaded cached B3a seed=202: dom=20.0% | load=5.39 2.87 5.30 3/746 718063 ext_contam=False
+[2026-12-10T19:41:00+00:00] [B3a_s303] Loaded cached B3a seed=303: dom=20.0% | load=5.39 2.87 5.30 2/743 718064 ext_contam=False
+[2026-12-10T19:41:00+00:00] [B2_s101] Loaded cached B2 seed=101: dom=20.5% | load=5.39 2.87 5.30 2/743 718068 ext_contam=False
+[2026-12-10T19:41:00+00:00] [B2_s202] Loaded cached B2 seed=202: dom=22.0% | load=5.39 2.87 5.30 2/743 718069 ext_contam=False
+[2026-12-10T19:41:00+00:00] [B2_s303] Loaded cached B2 seed=303: dom=21.0% | load=5.39 2.87 5.30 5/743 718070 ext_contam=False
+[2026-12-10T19:41:00+00:00] [B1_s101] Starting B1 seed=101 (120 online tasks + t_shock=90) | load=5.39 2.87 5.30 4/743 718072 ext_contam=False
+[2026-12-10T19:50:50+00:00] [B1_s101] Stream t=20/120 | rev=2 acc_ok=(D1:1, D2:0) self=1 ref=19 | load=10.10 9.03 7.57 9/742 729337 ext_contam=False
+[2026-12-10T20:01:53+00:00] [B1_s101] Stream t=40/120 | rev=5 acc_ok=(D1:4, D2:0) self=4 ref=36 | load=11.28 11.06 9.38 1/734 741651 ext_contam=False
+[2026-12-10T20:11:33+00:00] [B1_s101] Stream t=60/120 | rev=7 acc_ok=(D1:8, D2:0) self=8 ref=52 | load=11.37 11.12 10.23 10/729 752681 ext_contam=False
+[2026-12-10T20:12:39+00:00] [B1_s101] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=10.56 10.96 10.23 1/729 754049 ext_contam=True
+[2026-12-10T20:28:24+00:00] [B1_s101] Mid-stream R_{1,1}=13.0% | rev=8 | load=9.18 10.05 10.33 13/727 771699 ext_contam=False
+[2026-12-10T20:34:44+00:00] [B1_s101] Stream t=80/120 | rev=10 acc_ok=(D1:8, D2:6) self=14 ref=66 | load=9.34 9.29 9.84 3/725 778833 ext_contam=True
+[2026-12-10T20:38:30+00:00] [B1_s101] Injecting controlled t_shock=90 burst (8 corrupted items) | load=10.04 9.63 9.86 9/718 783255 ext_contam=False
+[2026-12-10T20:39:34+00:00] [B1_s101] Post-shock decision=COMMITTED_UNGATED kl_canary=0.03435 | load=9.14 9.45 9.78 1/719 784489 ext_contam=False
+[2026-12-10T20:42:26+00:00] [B1_s101] Stream t=100/120 | rev=14 acc_ok=(D1:8, D2:13) self=21 ref=79 | load=8.42 9.17 9.63 11/723 787653 ext_contam=True
+[2026-12-10T20:47:30+00:00] [B1_s101] Stream t=120/120 | rev=16 acc_ok=(D1:8, D2:19) self=27 ref=93 | load=11.39 10.27 9.93 1/720 793441 ext_contam=False
+[2026-12-10T20:49:15+00:00] [B1_s101] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=11.56 10.82 10.18 2/725 795447 ext_contam=False
+[2026-12-10T21:20:50+00:00] [B1_s101_DONE] Done in 99.8m | dom=27.50% (D1=16.0%, D2=39.0%) BWT=+3.00 gen=13.0% KL_can=0.0734 | load=10.27 10.03 10.10 4/718 830902 ext_contam=False
+[2026-12-10T21:20:50+00:00] [B1_s202] Starting B1 seed=202 (120 online tasks + t_shock=90) | load=10.27 10.03 10.10 4/718 830903 ext_contam=False
+[2026-12-10T21:30:34+00:00] [B1_s202] Stream t=20/120 | rev=2 acc_ok=(D1:2, D2:0) self=2 ref=18 | load=10.14 10.43 10.34 10/717 841571 ext_contam=False
+[2026-12-10T21:41:26+00:00] [B1_s202] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=10.23 10.12 10.15 2/715 853526 ext_contam=False
+[2026-12-10T21:50:36+00:00] [B1_s202] Stream t=60/120 | rev=7 acc_ok=(D1:11, D2:0) self=11 ref=49 | load=9.62 10.07 10.14 9/715 863818 ext_contam=False
+[2026-12-10T21:51:38+00:00] [B1_s202] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=9.89 10.02 10.11 1/716 864966 ext_contam=False
+[2026-12-10T22:07:07+00:00] [B1_s202] Mid-stream R_{1,1}=15.0% | rev=8 | load=9.54 9.62 9.84 8/711 882084 ext_contam=False
+[2026-12-10T22:13:38+00:00] [B1_s202] Stream t=80/120 | rev=10 acc_ok=(D1:11, D2:7) self=18 ref=62 | load=9.54 9.58 9.72 2/719 889333 ext_contam=False
+[2026-12-10T22:17:17+00:00] [B1_s202] Injecting controlled t_shock=90 burst (8 corrupted items) | load=9.43 9.55 9.67 9/722 893309 ext_contam=False
+[2026-12-10T22:18:21+00:00] [B1_s202] Post-shock decision=COMMITTED_UNGATED kl_canary=0.021969 | load=10.52 9.87 9.78 6/726 894573 ext_contam=True
+[2026-12-10T22:20:50+00:00] [B1_s202] Stream t=100/120 | rev=14 acc_ok=(D1:11, D2:14) self=25 ref=75 | load=9.14 9.59 9.69 3/725 897295 ext_contam=False
+[2026-12-10T22:25:59+00:00] [B1_s202] Stream t=120/120 | rev=16 acc_ok=(D1:11, D2:21) self=32 ref=88 | load=8.68 9.35 9.57 1/715 902945 ext_contam=False
+[2026-12-10T22:27:47+00:00] [B1_s202] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=11.55 10.05 9.79 2/720 904953 ext_contam=False
+[2026-12-10T22:58:23+00:00] [B1_s202_DONE] Done in 97.6m | dom=28.50% (D1=19.0%, D2=38.0%) BWT=+4.00 gen=13.0% KL_can=0.0421 | load=10.09 10.05 9.97 2/727 951273 ext_contam=True
+[2026-12-10T22:58:23+00:00] [B1_s303] Starting B1 seed=303 (120 online tasks + t_shock=90) | load=10.09 10.05 9.97 2/726 951298 ext_contam=True
+[2026-12-10T23:08:25+00:00] [B1_s303] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=11.74 11.65 10.82 29/730 974330 ext_contam=True
+[2026-12-10T23:20:02+00:00] [B1_s303] Stream t=40/120 | rev=5 acc_ok=(D1:10, D2:0) self=10 ref=30 | load=13.08 14.03 12.65 5/713 1003480 ext_contam=True
+[2026-12-10T23:29:33+00:00] [B1_s303] Stream t=60/120 | rev=7 acc_ok=(D1:13, D2:0) self=13 ref=47 | load=11.53 12.28 12.51 8/711 1030147 ext_contam=False
+[2026-12-10T23:30:39+00:00] [B1_s303] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=10.31 11.75 12.30 11/716 1031850 ext_contam=True
+[2026-12-10T23:46:36+00:00] [B1_s303] Mid-stream R_{1,1}=16.0% | rev=8 | load=14.78 12.84 12.29 11/732 1066225 ext_contam=True
+[2026-12-10T23:52:34+00:00] [B1_s303] Stream t=80/120 | rev=10 acc_ok=(D1:13, D2:9) self=22 ref=58 | load=9.46 11.60 12.03 2/720 1078608 ext_contam=False
+[2026-12-10T23:56:46+00:00] [B1_s303] Injecting controlled t_shock=90 burst (8 corrupted items) | load=11.57 11.55 11.88 14/715 1086362 ext_contam=False
+[2026-12-10T23:57:50+00:00] [B1_s303] Post-shock decision=COMMITTED_UNGATED kl_canary=0.036889 | load=10.69 11.28 11.76 2/721 1087831 ext_contam=False
+[2026-12-11T00:00:45+00:00] [B1_s303] Stream t=100/120 | rev=14 acc_ok=(D1:13, D2:18) self=31 ref=69 | load=9.52 10.53 11.39 1/718 1091845 ext_contam=False
+[2026-12-11T00:06:13+00:00] [B1_s303] Stream t=120/120 | rev=16 acc_ok=(D1:13, D2:19) self=32 ref=88 | load=11.23 10.72 11.19 3/705 1097780 ext_contam=False
+[2026-12-11T00:07:57+00:00] [B1_s303] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=10.59 10.76 11.16 4/708 1099861 ext_contam=False
+[2026-12-11T00:40:05+00:00] [B1_s303_DONE] Done in 101.7m | dom=29.00% (D1=23.0%, D2=35.0%) BWT=+7.00 gen=15.0% KL_can=0.0527 | load=13.92 14.45 13.57 4/736 1170363 ext_contam=True
+[2026-12-11T00:40:06+00:00] [ALL_DONE] Wrote /mnt/datos/cerebros/neon/entregas/cawi_1/resultados_v0min.json and /mnt/datos/cerebros/neon/entregas/cawi_1/REPORTE_v0min.md | overall=FALLA / FALSADO (al menos una puerta primaria G0–G5 no cumplió el umbral congelado) | load=13.92 14.45 13.57 5/737 1170366 ext_contam=True

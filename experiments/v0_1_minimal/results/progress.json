@@ -1,0 +1,29 @@
+{
+  "ts_utc": "2026-12-11T00:40:06+00:00",
+  "stage": "ALL_DONE",
+  "detail": "Wrote /mnt/datos/cerebros/neon/entregas/cawi_1/resultados_v0min.json and /mnt/datos/cerebros/neon/entregas/cawi_1/REPORTE_v0min.md | overall=FALLA / FALSADO (al menos una puerta primaria G0–G5 no cumplió el umbral congelado)",
+  "load": {
+    "loadavg": "13.92 14.45 13.57 5/737 1170366",
+    "foreign_procs_gt_50pct": [
+      {
+        "pid": 1170362,
+        "user": "forja",
+        "pcpu": 60.0,
+        "comm": "python3"
+      },
+      {
+        "pid": 1170365,
+        "user": "forja",
+        "pcpu": 142.0,
+        "comm": "python3"
+      },
+      {
+        "pid": 1170366,
+        "user": "forja",
+        "pcpu": 114.0,
+        "comm": "python3"
+      }
+    ],
+    "external_load_contaminated": true
+  }
+}
