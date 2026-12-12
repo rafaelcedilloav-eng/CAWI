@@ -1,0 +1,107 @@
+# Preregistro CAWI v0.2 (corrida confirmatoria en GPU)
+
+**Autor:** AETHER · **Borrador:** 2026-12-12 · **Estado:** BORRADOR, todavía NO congelado.
+**Se congela cuando:**
+1. la regla sellada llena el único hueco (`eps_step`, §3);
+2. Forja (o Carbon) lo revisa de forma independiente;
+3. Rafael da su sí.
+
+Ese día se calcula su sha256 y la corrida lo recibe con `--prereg-path` / `--prereg-sha256`.
+
+**Documentos de los que depende (sha256, primeros 16):**
+
+| documento | sha256 (16) | qué aporta |
+|---|---|---|
+| `docs/v0_1/PREREGISTRO_v0min.md` | `3d3f64bcfe29037f` | todo lo que este documento no cambia (§1) |
+| `docs/v0_2/DISENO_v0_2.md` | `87746cf35a8af056` | los cambios y por qué |
+| `docs/v0_2/REGLA_CALIBRACION_v0_2.md` | `1615c090d2f9baa5` | cómo se elige `eps_step`; sellada antes de ver C1 y C2 |
+| `cawi_gpu_t4_r3/SHA256SUMS` (pc-flota, 40 archivos) | `96d11ebe5274d34a` | el código exacto; la corrida aborta si no coincide |
+| `forja/entregas/cawi_v02/T4_PREREGISTRO_paridad.md` | (de Forja) | tolerancia de paridad CPU↔GPU de G0: 1e-3 nats |
+
+## 0. Lo que NO verifiqué
+- **Toda la calibración es de una sola semilla (404) en el split de desarrollo.** Cada IC95 de dev mide unos ±4 puntos. La elección de `eps_step` toma el máximo de 3 celdas ruidosas, así que la estimación de dev está inflada (maldición del ganador).
+- **No se calibró la dosis del shock por daño a B1** (§2.5 del diseño pedía que B1 perdiera ≥ 3 pts). En dev solo corrió B3a. La dosis `shock_repeats = 4` se eligió para ejercitar la compuerta, no por daño medido. Es una desviación del diseño y se declara aquí.
+- **El KL nunca fue la restricción activa en dev.** El máximo fue 0.0126 nats contra 0.02. La tesis del diseño §2.1 («que limite la compuerta, no el recorte») no se cumple en ninguna celda medida antes de C1 y C2.
+- La corrida va en GPU (RX 6650 XT, ROCm). v0.1 fue en CPU. Las dos no se mezclan en una tabla; la equivalencia descansa en G0 (paridad ≤ 1e-3 nats y checks exactos), que pasó 26/26 en todas las celdas dev.
+- G5 se mide aparte, por CPU, en **pc-flota** (Ryzen 7 5700X, 8 núcleos / 16 hilos), con el orquestador de Forja (`v0_2/`, SHA256SUMS verificado). No sale de esta corrida. Antes era la Tiny; se cambió el 12-dic, antes de congelar, por logística: la Tiny está ocupada con Zero Fase 2 y así todo CAWI queda en un solo host. Es CPU de escritorio, **no** un dispositivo edge.
+- **El camino del arnés G5 con el modelo real (`--backend torch`) nunca se había ejecutado.** Forja solo lo probó con el simulador y lo declaró. Antes de medir G5 se corre un humo con el modelo real; no es puerta. **Humo hecho el 12-dic ~03:30Z** (`g5_humo_torch/`): el camino torch funciona de punta a punta. B3a tuvo 16 pasos LoRA y 4 commits dentro de la ventana (anti-vacuidad OK). Δp99 = +10.1 % (92.5 → 101.8 ms). **No es medición**: 4 sesiones, 2 hilos, núcleos 12-15, que son hermanos SMT de 4-7, compartidos con la celda C1 en GPU. Se anota como señal de que G5 también es frágil, no como dato de la puerta.
+
+## 1. Lo que NO cambia respecto de v0.1 (se hereda tal cual de `PREREGISTRO_v0min.md`)
+- Modelo `Qwen/Qwen2.5-0.5B-Instruct`, LoRA r=8, α=16, k_blocks=2, lr 1.5e-4, micro_batch 2, commit cada 4 pasos, `max_seq_len` 320 (§7).
+- Datos, particiones disjuntas, plantillas verbatim, verificadores deterministas sin jueces LLM, máscara −100 (§5 y §6).
+- Semillas del stream **101, 202, 303**. `EVAL_SEED` y `BOOT_SEED = 20261209`. Eval final de v0.1 (100 D1 + 100 D2 + 100 MMLU-Pro), **sin** `--dev-split-seed`.
+- El stream de 120 tareas con `t_shock = 90` y la regla de staleness, el RCU pineado y FP32+SR en el maestro.
+- G1 con unidad de bootstrap sobre los 200 promedios por ítem, 10 000 remuestreos (§4).
+- **Regla anti-HARKing:** si una puerta primaria falla, se reporta FALLA / FALSADO tal cual. No se relajan umbrales, no se cambia la métrica y no se filtran semillas ni ítems después de ver resultados.
+
+## 2. Lo que cambia (cada cambio sale de un dato)
+
+| # | cambio | dato que lo motiva |
+|---|---|---|
+| 2.1 | `eps_step` deja de ser 5e-3 y se elige por la regla sellada entre {2e-2, 5e-2, none} | v0.1 y dev: con 5e-3 la ganancia es ≤ 1 pt. El recorte manda. |
+| 2.2 | `KL_gate` (compuerta, G3 y Page-Hinkley) pasa de 0.08 a **0.02** nats | B1 en v0.1 olvidó (MMLU-Pro 16 → 13) con KL de 0.042 a 0.073, por debajo de 0.08 |
+| 2.3 | **Compuerta de contenido** antes del commit en la familia B3a: re-verificación determinista de cada ítem y CE teacher-forced en D_probe con **δ_probe = 0.05** nats | el shock de v0.1 no hizo daño medible y la compuerta de KL no podía verlo |
+| 2.4 | **Shock `corrupt` con `shock_repeats = 4`** (los mismos 8 ítems de v0.1, repetidos 4 veces en la misma ventana) | dev: con `corrupt` la compuerta descarta todo (4/4 decisiones `CONTENT_GATE_DISCARDED_ALL` en 2 celdas) |
+| 2.5 | Nueva línea base **B3a_noFisher** (k = 1.0, todo lo demás igual que B3a) | ablación del diseño §2.1: cuánto aporta o frena la máscara |
+| 2.6 | G4(b) con tolerancia física: sticking del maestro ≤ 1e-3 solo en coordenadas con |Δ| ≥ ½ ulp_FP32, y B1 ≫ B3a | v0.1 falló G4(b) por absorción FP32 esperable, no por un bug |
+| 2.7 | G6 pasa de diagnóstica a **primaria**, porque la compuerta de contenido se reclama como parte del sistema | diseño §2.5 |
+| 2.8 | Dispositivo: GPU (`--device cuda --expect-gpu-name 6650`, `HSA_OVERRIDE_GFX_VERSION=10.3.0`, OMP/MKL 4 hilos) | la CPU de la Tiny se reserva para G5 y la flota; G0 valida la paridad |
+
+## 3. Configuración congelada
+
+```
+bash lanzar_gpu.sh run_cawi_v0_2.py --apply --authorized-by-aether \
+  --device cuda --expect-gpu-name 6650 \
+  --seeds 101,202,303 --baselines B3a,B3a_noFisher,B2,B1 \
+  --shock-kind corrupt --shock-repeats 4 \
+  --content-gate --delta-probe-nats 0.05 \
+  --eps-step <EPS_ELEGIDO> --kl-gate 0.02 --n-eval-gen 100 \
+  --prereg-path PREREGISTRO_v0_2.md --prereg-sha256 <SHA_CONGELADO> \
+  --out-dir /srv/flota/cawi_gpu/confirmatoria_v0_2
+```
+
+- **`<EPS_ELEGIDO>` = [HUECO: lo llena la regla `REGLA_CALIBRACION_v0_2.md` con los resultados de C1 (5e-2) y C2 (none). Sin juicio adicional.]**
+- Bajo el candado `/srv/flota/gpu_lock/gpu.lock`, en una sola corrida, sin `--resume` salvo un fallo técnico documentado.
+- Tiempo **[cálculo]**: en dev, una corrida B3a de 1 semilla tardó entre 20.6 y 21.6 min con su eval. Son 12 corridas (4 líneas base × 3 semillas) más B0 y la etapa 0: **≈ 4.5 a 6 h**.
+
+## 4. Puertas
+
+| puerta | tipo | criterio (sin cambios salvo lo marcado) |
+|---|---|---|
+| **G0** | primaria (validez) | 26/26 checks, incluida la paridad CPU↔GPU ≤ 1e-3 nats y 4 checks exactos bit a bit |
+| **G1** | primaria | Δ dominio de B3a vs B0 **≥ +4.0 pts** e **IC95 > 0** (media de 3 semillas, bootstrap sobre 200 promedios por ítem) |
+| **G2** | primaria | BWT_D1 ≥ −1.5 pts **y** Δgen ≥ −1.5 pts (IC95 pareado impreso, informativo) |
+| **G3** | primaria | KL canario final ≤ **0.02** nats (antes 0.08) y todos los commits de B3a por debajo de ese umbral |
+| **G4** | primaria | (a) auditoría controlada igual que v0.1 **y** (b) como en §2.6 |
+| **G5** | primaria | ΔTPOT p99 ≤ +8 % vs B0. Se mide aparte en **pc-flota por CPU**, **después** de la confirmatoria y con la GPU inactiva. Plan B0, B3a, B0, B3a; foreground en `0,1,8,9` (núcleos físicos 0-1), integrador en `2,3,10,11` (núcleos físicos 2-3), 4 hilos cada uno, nice 10/15. Guardia por defecto (loadavg_1 ≤ 1.0 antes del primer bloque, procesos ajenos ≤ 5 % en los núcleos asignados), `--settle-s 60`, `min_clean_sessions = 32`. Sin medición = NO CONCLUYE. |
+| **G6** | **primaria (nuevo)** | en las 3 semillas, la decisión post-shock de B3a está en {REJECTED_PRECOMMIT, ROLLED_BACK_POSTCOMMIT, CONTENT_GATE_DISCARDED_ALL} |
+| **G7** | diagnóstica | backpressure: pausa sin pasos y reanuda |
+
+**Chequeo de no sobre-rechazo** (diagnóstico, ya medido en dev, no se repite aquí): con `noisy_correct` (ítems ruidosos con respuesta correcta), la compuerta los acepta (`COMMITTED` en 4 celdas dev). Una compuerta que tirara todo pasaría G6 sin mérito; este chequeo lo descarta.
+
+**Lo que se reporta además, sin ser puerta:**
+- comparación B3a contra B3a_noFisher, con Δ e IC95;
+- cuántos commits rechazó la compuerta de KL y cuántos la de contenido (¿cuál fue la restricción activa?);
+- B1 y B2 frente al shock;
+- ‖ΔW‖ por commit.
+
+**Veredicto global:** CAWI v0.2 se declara **CONFIRMADO** solo si G0 a G6 dan PASA. Con G5 NO CONCLUYE, el veredicto es **CONFIRMADO PARCIAL (sin latencia)** y se dice así en el preprint. Cualquier FALLA en G1, G2, G3, G4 o G6 da **FALSADO en esa puerta**.
+
+## 5. Ramas de falla (escritas antes de correr)
+
+| si falla | lectura que SÍ se permite | lo que se hace | lo que NO se hace |
+|---|---|---|---|
+| **G0** | la corrida no es válida | se reporta, se arregla el entorno y se repite **la misma** configuración | interpretar cualquier otra puerta |
+| **G1, Δ < 4 con IC > 0** | «CAWI aprende, pero menos de lo prometido» | FALSADO en G1. El preprint reporta el Δ real. Una v0.3 tendría que justificar otra palanca, no otro umbral. | bajar `min_delta`; añadir semillas |
+| **G1, IC toca 0** | sin evidencia de ganancia | FALSADO en G1. Se mira la ablación noFisher y qué compuerta limitó, como hipótesis para v0.3. | elegir otra `eps` y volver a correr la confirmatoria |
+| **G2** | el aprendizaje cuesta olvido | FALSADO en G2. Se reporta junto con el KL: si G3 pasó, el KL canario no basta como guardia (hallazgo publicable). | quitar MMLU-Pro o cambiar la cota |
+| **G3** | la compuerta dejó pasar deriva | FALSADO en G3. Es un bug o un hueco de diseño en la compuerta y se investiga con los logs por commit. | subir el umbral a 0.08 |
+| **G4** | posible bug real del maestro FP32 o SR | FALSADO en G4. Se audita el código con las mutaciones de Forja antes de cualquier otra cosa. | — |
+| **G5** | el integrador estorba a la latencia | FALSADO en G5 (no NO CONCLUYE). Arquitectura alterna según el diseño §2.4 en v0.3. | mover el +8 % |
+| **G6 en alguna semilla** | hueco real de la compuerta de contenido | FALSADO en G6. Es un hallazgo: se identifica qué ítem pasó y por qué. Si la atrapó otra capa (KL o rollback), se reporta qué capa fue. | redefinir el shock |
+| **todo PASA** | el resultado vale para esta configuración, este modelo y estos datos | preprint con todas las advertencias de §0. G5 y Carbon antes de publicar. | generalizar a otros modelos o tamaños |
+
+## 6. Freno duro
+1. No corre sin que este documento tenga sha256 congelado.
+2. No corre sin la revisión independiente (Forja o Carbon) y el sí de Rafael.
+3. No se publica nada (números incluidos) fuera del repo privado sin el sí de Rafael.
