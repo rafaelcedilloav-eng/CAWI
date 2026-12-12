@@ -1,6 +1,6 @@
 # Preregistro CAWI v0.2 (corrida confirmatoria en GPU)
 
-**Autor:** AETHER · **Borrador:** 2026-12-12 · **Estado:** BORRADOR, todavía NO congelado.
+**Autor:** AETHER · **Borrador:** 2026-12-12 · **Estado:** BORRADOR con `eps` lleno por la regla (03:52Z). Falta: revisión independiente, sí de Rafael y congelar con sha.
 **Se congela cuando:**
 1. la regla sellada llena el único hueco (`eps_step`, §3);
 2. Forja (o Carbon) lo revisa de forma independiente;
@@ -55,12 +55,21 @@ bash lanzar_gpu.sh run_cawi_v0_2.py --apply --authorized-by-aether \
   --seeds 101,202,303 --baselines B3a,B3a_noFisher,B2,B1 \
   --shock-kind corrupt --shock-repeats 4 \
   --content-gate --delta-probe-nats 0.05 \
-  --eps-step <EPS_ELEGIDO> --kl-gate 0.02 --n-eval-gen 100 \
+  --eps-step 2e-2 --kl-gate 0.02 --n-eval-gen 100 \
   --prereg-path PREREGISTRO_v0_2.md --prereg-sha256 <SHA_CONGELADO> \
   --out-dir /srv/flota/cawi_gpu/confirmatoria_v0_2
 ```
 
-- **`<EPS_ELEGIDO>` = [HUECO: lo llena la regla `REGLA_CALIBRACION_v0_2.md` con los resultados de C1 (5e-2) y C2 (none). Sin juicio adicional.]**
+- **`<EPS_ELEGIDO>` = `2e-2`.** Lo llenó la regla sellada (`REGLA_CALIBRACION_v0_2.md`, sha `1615c090…`, revisada intacta el 12-dic 03:52Z), sin juicio adicional:
+
+  | celda (dev, semilla 404, corrupt, sr4, KL 0.02) | eps | delta_dom (IC95) | KL máx | G0 | G2 | G3 | G6 | G7 | ¿admisible? |
+  |---|---|---|---|---|---|---|---|---|---|
+  | co_r3_eps2e-2_sr4 | 2e-2 | +3.00 [−1.00, +7.00] | 0.01033 | PASA | PASA | PASA | PASA | PASA | sí |
+  | C1 · co_r3_eps5e-2_sr4 | 5e-2 | +2.00 [−2.00, +6.00] | 0.01319 | PASA | PASA | PASA | PASA | PASA | sí |
+  | C2 · co_r3_epsnone_sr4 | none | +2.00 [−2.00, +6.00] | 0.01316 | PASA | PASA | PASA | PASA | PASA | sí |
+
+  Las tres son admisibles (regla 1). Mayor `delta_dom`: 2e-2 con +3.00 (regla 2). Le gana a la siguiente por 1.00 punto, que no es «menos de 1.0», así que no hay empate (regla 3). Aunque lo hubiera habido, el desempate elegiría también 2e-2, el recorte más chico. **Elección robusta a la lectura de la regla 3.**
+  Lo que dicen C1 y C2, y que se anota antes de la confirmatoria: (a) quitar el recorte (none) da casi lo mismo que 5e-2 (KL 0.01316 contra 0.01319), así que **a 5e-2 el recorte ya casi no actúa**; (b) aun sin recorte, el KL máximo (0.0132) queda debajo de 0.02: **la compuerta KL tampoco fue la restricción activa en C2.** Lo que limita es otra cosa (lr, pasos o la propia compuerta de contenido). (c) Ninguna celda dev llegó a 4.0. **Predicción escrita antes de la confirmatoria: G1 probablemente FALLA** (dev +3.00 de una sola semilla, inflado por la maldición del ganador). Si falla, se reporta FALLA, rama §5.
 - Bajo el candado `/srv/flota/gpu_lock/gpu.lock`, en una sola corrida, sin `--resume` salvo un fallo técnico documentado.
 - Tiempo **[cálculo]**: en dev, una corrida B3a de 1 semilla tardó entre 20.6 y 21.6 min con su eval. Son 12 corridas (4 líneas base × 3 semillas) más B0 y la etapa 0: **≈ 4.5 a 6 h**.
 
