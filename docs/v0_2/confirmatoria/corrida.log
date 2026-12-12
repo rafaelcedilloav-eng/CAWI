@@ -1,0 +1,185 @@
+INICIO 2026-12-12T04:02:48Z
+[2026-12-12T04:02:50+00:00] [INIT] Loading Qwen/Qwen2.5-0.5B-Instruct and frozen datasets (OMP=4) tag=c4fa4bba | load=0.10 0.19 0.85 1/413 240000 ext_contam=False
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 167/290 [00:00<00:00, 1651.85it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1911.45it/s]
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /srv/flota/cawi_gpu/hf_cache/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Dec  9 17:52:58 2026).
+Using the latest cached version of the dataset since google-research-datasets/mbpp couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'sanitized' at /srv/flota/cawi_gpu/hf_cache/datasets/google-research-datasets___mbpp/sanitized/0.0.0/4bb6404fdc6cacfda99d4ac4205087b89d32030c (last modified on Wed Dec  9 17:53:02 2026).
+Using the latest cached version of the dataset since TIGER-Lab/MMLU-Pro couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /srv/flota/cawi_gpu/hf_cache/datasets/TIGER-Lab___mmlu-pro/default/0.0.0/b189ec765aa7ed75c8acfea42df31fdae71f97be (last modified on Wed Dec  9 17:53:06 2026).
+[2026-12-12T04:02:54+00:00] [INIT] Model moved to cuda (AMD Radeon RX 6650 XT); free VRAM 8.548 GB at start | load=0.42 0.25 0.87 1/427 240043 ext_contam=False
+[2026-12-12T04:02:54+00:00] [STAGE0] Running G0 unit/integrity checks, G4 sticking audit, and G7 P5 backpressure test | load=0.42 0.25 0.87 1/427 240044 ext_contam=False
+[2026-12-12T04:03:15+00:00] [STAGE0_DONE] G0=PASA G4_audit=PASA G7=PASA | load=1.26 0.45 0.92 1/417 240109 ext_contam=False
+[2026-12-12T04:03:15+00:00] [BASE_PROBS] Computing immutable base p_0 distributions on D_canary (16x96) and D_probe (16x128) | load=1.26 0.45 0.92 1/417 240110 ext_contam=False
+[2026-12-12T04:03:23+00:00] [PROBE_REFS] D_probe verified refs: GSM8K 8/8, MBPP 8/8 | load=1.68 0.56 0.95 2/418 240138 ext_contam=False
+[2026-12-12T04:03:23+00:00] [B0] Evaluating frozen base B0 on 100 D1 (192 tok) + 100 D2 (160 tok) + 100 MMLU-Pro | load=1.68 0.56 0.95 2/418 240139 ext_contam=False
+[2026-12-12T04:05:41+00:00] [B0] B0 D1 GSM8K done: 7.0% (mean_tok=191.78) | load=1.21 0.79 0.99 1/411 240716 ext_contam=False
+[2026-12-12T04:09:41+00:00] [B0] B0 D2 MBPP done: 29.0% (mean_tok=128.93) | load=2.63 1.78 1.35 3/417 241474 ext_contam=False
+[W1211 22:09:42.018956941 HIPCachingAllocator.cpp:3935] memory allocation failed with OOM on device 0 while trying to allocate 1088421888 bytes (free: 742391808, total: 8573157376).
+[2026-12-12T04:09:47+00:00] [B0_DONE] B0 complete in 6.4m | dom=18.00% (D1=7.0%, D2=29.0%) gen=16.0% | load=2.50 1.77 1.35 1/432 241497 ext_contam=False
+[2026-12-12T04:09:47+00:00] [G5] G5 from orchestrator json: NO CONCLUYE | load=2.46 1.77 1.36 1/432 241498 ext_contam=False
+[2026-12-12T04:09:47+00:00] [B3a_s101] Starting B3a seed=101 (120 online tasks + t_shock=90) | load=2.46 1.77 1.36 1/432 241499 ext_contam=False
+[2026-12-12T04:09:48+00:00] [B3a_s101] Anchor Fisher computed (25344 channels, 101376 B) | load=2.46 1.77 1.36 2/432 241503 ext_contam=False
+[2026-12-12T04:11:42+00:00] [B3a_s101] Stream t=20/120 | rev=2 acc_ok=(D1:2, D2:0) self=2 ref=18 | load=1.33 1.55 1.32 1/428 242485 ext_contam=False
+[2026-12-12T04:13:38+00:00] [B3a_s101] Stream t=40/120 | rev=5 acc_ok=(D1:6, D2:0) self=6 ref=34 | load=1.19 1.43 1.30 1/426 242605 ext_contam=False
+[2026-12-12T04:15:28+00:00] [B3a_s101] Stream t=60/120 | rev=7 acc_ok=(D1:10, D2:0) self=10 ref=50 | load=1.20 1.34 1.28 1/405 243152 ext_contam=False
+[2026-12-12T04:15:31+00:00] [B3a_s101] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.20 1.34 1.28 1/405 243156 ext_contam=False
+[2026-12-12T04:17:52+00:00] [B3a_s101] Mid-stream R_{1,1}=8.0% | rev=8 | load=1.14 1.27 1.26 1/405 243368 ext_contam=False
+[2026-12-12T04:19:56+00:00] [B3a_s101] Stream t=80/120 | rev=10 acc_ok=(D1:10, D2:6) self=16 ref=64 | load=2.02 1.53 1.35 2/420 243609 ext_contam=False
+[2026-12-12T04:21:05+00:00] [B3a_s101] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.60 1.79 1.46 1/424 244175 ext_contam=False
+[2026-12-12T04:21:21+00:00] [B3a_s101] Post-shock decision=CONTENT_GATE_DISCARDED_ALL kl_canary=None | load=2.91 1.90 1.50 2/424 244224 ext_contam=False
+[2026-12-12T04:22:19+00:00] [B3a_s101] Stream t=100/120 | rev=13 acc_ok=(D1:10, D2:14) self=24 ref=76 | load=2.58 1.98 1.55 2/424 244397 ext_contam=False
+[2026-12-12T04:24:17+00:00] [B3a_s101] Stream t=120/120 | rev=15 acc_ok=(D1:10, D2:20) self=30 ref=90 | load=2.67 2.23 1.70 2/424 244620 ext_contam=False
+[2026-12-12T04:24:28+00:00] [B3a_s101] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.72 2.27 1.72 1/425 244646 ext_contam=False
+[2026-12-12T04:30:46+00:00] [B3a_s101_DONE] Done in 21.0m | dom=20.00% (D1=8.0%, D2=32.0%) BWT=+0.00 gen=15.0% KL_can=0.0058 | load=3.03 2.43 1.92 1/418 245736 ext_contam=False
+[2026-12-12T04:30:46+00:00] [B3a_s202] Starting B3a seed=202 (120 online tasks + t_shock=90) | load=3.03 2.43 1.92 1/418 245737 ext_contam=False
+[2026-12-12T04:30:47+00:00] [B3a_s202] Anchor Fisher computed (25344 channels, 101376 B) | load=3.03 2.43 1.92 2/418 245741 ext_contam=False
+[2026-12-12T04:32:40+00:00] [B3a_s202] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=1.52 2.05 1.84 1/415 246351 ext_contam=False
+[2026-12-12T04:34:35+00:00] [B3a_s202] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=1.17 1.74 1.75 1/410 246468 ext_contam=False
+[2026-12-12T04:36:23+00:00] [B3a_s202] Stream t=60/120 | rev=7 acc_ok=(D1:11, D2:0) self=11 ref=49 | load=1.24 1.58 1.69 1/402 247012 ext_contam=False
+[2026-12-12T04:36:25+00:00] [B3a_s202] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.24 1.58 1.69 1/402 247016 ext_contam=False
+[2026-12-12T04:38:46+00:00] [B3a_s202] Mid-stream R_{1,1}=7.0% | rev=8 | load=1.39 1.53 1.65 1/403 247224 ext_contam=False
+[2026-12-12T04:40:51+00:00] [B3a_s202] Stream t=80/120 | rev=10 acc_ok=(D1:11, D2:7) self=18 ref=62 | load=2.06 1.77 1.72 2/425 247473 ext_contam=False
+[2026-12-12T04:41:57+00:00] [B3a_s202] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.93 2.05 1.82 1/426 248106 ext_contam=False
+[2026-12-12T04:42:13+00:00] [B3a_s202] Post-shock decision=CONTENT_GATE_DISCARDED_ALL kl_canary=None | load=3.23 2.18 1.87 2/426 248156 ext_contam=False
+[2026-12-12T04:43:07+00:00] [B3a_s202] Stream t=100/120 | rev=13 acc_ok=(D1:11, D2:14) self=25 ref=75 | load=2.96 2.26 1.92 3/428 248263 ext_contam=False
+[2026-12-12T04:45:09+00:00] [B3a_s202] Stream t=120/120 | rev=15 acc_ok=(D1:11, D2:20) self=31 ref=89 | load=2.29 2.27 1.96 2/428 248495 ext_contam=False
+[2026-12-12T04:45:20+00:00] [B3a_s202] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.31 2.28 1.97 1/428 248518 ext_contam=False
+[2026-12-12T04:51:39+00:00] [B3a_s202_DONE] Done in 20.9m | dom=22.50% (D1=12.0%, D2=33.0%) BWT=+5.00 gen=15.0% KL_can=0.0110 | load=2.53 2.30 2.05 1/421 250152 ext_contam=False
+[2026-12-12T04:51:39+00:00] [B3a_s303] Starting B3a seed=303 (120 online tasks + t_shock=90) | load=2.53 2.30 2.05 1/421 250153 ext_contam=False
+[2026-12-12T04:51:40+00:00] [B3a_s303] Anchor Fisher computed (25344 channels, 101376 B) | load=2.53 2.30 2.05 2/420 250157 ext_contam=False
+[2026-12-12T04:53:34+00:00] [B3a_s303] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=1.32 1.91 1.93 1/419 250275 ext_contam=False
+[2026-12-12T04:55:29+00:00] [B3a_s303] Stream t=40/120 | rev=5 acc_ok=(D1:10, D2:0) self=10 ref=30 | load=1.17 1.69 1.85 1/411 250393 ext_contam=False
+[2026-12-12T04:57:19+00:00] [B3a_s303] Stream t=60/120 | rev=7 acc_ok=(D1:14, D2:0) self=14 ref=46 | load=1.25 1.55 1.78 1/404 251000 ext_contam=False
+[2026-12-12T04:57:22+00:00] [B3a_s303] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.25 1.55 1.78 1/404 251006 ext_contam=False
+[2026-12-12T04:59:43+00:00] [B3a_s303] Mid-stream R_{1,1}=9.0% | rev=8 | load=1.13 1.39 1.68 1/403 251149 ext_contam=False
+[2026-12-12T05:01:43+00:00] [B3a_s303] Stream t=80/120 | rev=10 acc_ok=(D1:14, D2:5) self=19 ref=61 | load=2.43 1.78 1.79 2/422 251892 ext_contam=False
+[2026-12-12T05:02:58+00:00] [B3a_s303] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.23 1.88 1.83 1/423 252036 ext_contam=False
+[2026-12-12T05:03:14+00:00] [B3a_s303] Post-shock decision=CONTENT_GATE_DISCARDED_ALL kl_canary=None | load=2.63 1.99 1.86 2/423 252085 ext_contam=False
+[2026-12-12T05:04:17+00:00] [B3a_s303] Stream t=100/120 | rev=13 acc_ok=(D1:14, D2:11) self=25 ref=75 | load=2.47 2.03 1.88 2/427 252202 ext_contam=False
+[2026-12-12T05:06:27+00:00] [B3a_s303] Stream t=120/120 | rev=15 acc_ok=(D1:14, D2:14) self=28 ref=92 | load=2.32 2.19 1.97 2/426 252445 ext_contam=False
+[2026-12-12T05:06:39+00:00] [B3a_s303] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.45 2.23 1.98 1/428 252966 ext_contam=False
+[2026-12-12T05:12:49+00:00] [B3a_s303_DONE] Done in 21.2m | dom=20.50% (D1=7.0%, D2=34.0%) BWT=-2.00 gen=15.0% KL_can=0.0094 | load=2.60 2.25 2.03 1/420 254052 ext_contam=False
+[2026-12-12T05:12:49+00:00] [B3a_noFisher_s101] Starting B3a_noFisher seed=101 (120 online tasks + t_shock=90) | load=2.60 2.25 2.03 1/420 254053 ext_contam=False
+[2026-12-12T05:12:50+00:00] [B3a_noFisher_s101] Anchor Fisher computed (25344 channels, 101376 B) | load=2.60 2.25 2.03 2/420 254057 ext_contam=False
+[2026-12-12T05:14:45+00:00] [B3a_noFisher_s101] Stream t=20/120 | rev=2 acc_ok=(D1:1, D2:0) self=1 ref=19 | load=1.27 1.87 1.91 1/419 254172 ext_contam=False
+[2026-12-12T05:16:40+00:00] [B3a_noFisher_s101] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=1.25 1.67 1.83 1/411 254796 ext_contam=False
+[2026-12-12T05:18:32+00:00] [B3a_noFisher_s101] Stream t=60/120 | rev=7 acc_ok=(D1:10, D2:0) self=10 ref=50 | load=1.06 1.47 1.74 1/405 254916 ext_contam=False
+[2026-12-12T05:18:35+00:00] [B3a_noFisher_s101] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.06 1.47 1.74 1/405 254920 ext_contam=False
+[2026-12-12T05:20:56+00:00] [B3a_noFisher_s101] Mid-stream R_{1,1}=9.0% | rev=8 | load=1.10 1.32 1.64 1/406 255064 ext_contam=False
+[2026-12-12T05:22:56+00:00] [B3a_noFisher_s101] Stream t=80/120 | rev=10 acc_ok=(D1:10, D2:6) self=16 ref=64 | load=2.06 1.67 1.73 2/423 255803 ext_contam=False
+[2026-12-12T05:24:06+00:00] [B3a_noFisher_s101] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.86 1.99 1.84 1/429 255942 ext_contam=False
+[2026-12-12T05:24:23+00:00] [B3a_noFisher_s101] Post-shock decision=CONTENT_GATE_DISCARDED_ALL kl_canary=None | load=3.11 2.09 1.88 2/429 255991 ext_contam=False
+[2026-12-12T05:25:20+00:00] [B3a_noFisher_s101] Stream t=100/120 | rev=13 acc_ok=(D1:10, D2:13) self=23 ref=77 | load=2.61 2.13 1.91 2/429 256101 ext_contam=False
+[2026-12-12T05:27:16+00:00] [B3a_noFisher_s101] Stream t=120/120 | rev=13 acc_ok=(D1:10, D2:19) self=29 ref=91 | load=2.17 2.11 1.92 2/428 256826 ext_contam=False
+[2026-12-12T05:27:27+00:00] [B3a_noFisher_s101] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.45 2.17 1.94 1/428 256851 ext_contam=False
+[2026-12-12T05:33:43+00:00] [B3a_noFisher_s101_DONE] Done in 20.9m | dom=18.50% (D1=7.0%, D2=30.0%) BWT=-2.00 gen=14.0% KL_can=0.0058 | load=2.40 2.23 2.01 1/419 257948 ext_contam=False
+[2026-12-12T05:33:44+00:00] [B3a_noFisher_s202] Starting B3a_noFisher seed=202 (120 online tasks + t_shock=90) | load=2.40 2.23 2.01 1/419 257949 ext_contam=False
+[2026-12-12T05:33:45+00:00] [B3a_noFisher_s202] Anchor Fisher computed (25344 channels, 101376 B) | load=2.40 2.23 2.01 2/419 257953 ext_contam=False
+[2026-12-12T05:35:38+00:00] [B3a_noFisher_s202] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=1.40 1.89 1.91 1/417 258069 ext_contam=False
+[2026-12-12T05:37:34+00:00] [B3a_noFisher_s202] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=1.06 1.60 1.80 1/411 258682 ext_contam=False
+[2026-12-12T05:39:22+00:00] [B3a_noFisher_s202] Stream t=60/120 | rev=7 acc_ok=(D1:11, D2:0) self=11 ref=49 | load=1.11 1.47 1.73 1/403 258792 ext_contam=False
+[2026-12-12T05:39:25+00:00] [B3a_noFisher_s202] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.10 1.47 1.72 1/403 258798 ext_contam=False
+[2026-12-12T05:41:45+00:00] [B3a_noFisher_s202] Mid-stream R_{1,1}=8.0% | rev=8 | load=1.17 1.36 1.64 1/404 259436 ext_contam=False
+[2026-12-12T05:43:43+00:00] [B3a_noFisher_s202] Stream t=80/120 | rev=10 acc_ok=(D1:11, D2:8) self=19 ref=61 | load=2.54 1.76 1.75 2/421 259672 ext_contam=False
+[2026-12-12T05:44:45+00:00] [B3a_noFisher_s202] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.50 1.90 1.80 1/422 259798 ext_contam=False
+[2026-12-12T05:45:01+00:00] [B3a_noFisher_s202] Post-shock decision=CONTENT_GATE_DISCARDED_ALL kl_canary=None | load=2.83 2.01 1.84 2/425 259850 ext_contam=False
+[2026-12-12T05:45:56+00:00] [B3a_noFisher_s202] Stream t=100/120 | rev=13 acc_ok=(D1:11, D2:15) self=26 ref=74 | load=2.37 2.01 1.85 3/425 259957 ext_contam=False
+[2026-12-12T05:47:54+00:00] [B3a_noFisher_s202] Stream t=120/120 | rev=13 acc_ok=(D1:11, D2:21) self=32 ref=88 | load=2.81 2.27 1.96 2/425 260677 ext_contam=False
+[2026-12-12T05:48:05+00:00] [B3a_noFisher_s202] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.99 2.33 1.99 1/425 260702 ext_contam=False
+[2026-12-12T05:54:16+00:00] [B3a_noFisher_s202_DONE] Done in 20.5m | dom=23.00% (D1=15.0%, D2=31.0%) BWT=+7.00 gen=15.0% KL_can=0.0123 | load=2.51 2.26 2.03 1/419 261827 ext_contam=False
+[2026-12-12T05:54:16+00:00] [B3a_noFisher_s303] Starting B3a_noFisher seed=303 (120 online tasks + t_shock=90) | load=2.51 2.26 2.03 1/419 261828 ext_contam=False
+[2026-12-12T05:54:17+00:00] [B3a_noFisher_s303] Anchor Fisher computed (25344 channels, 101376 B) | load=2.51 2.26 2.03 2/419 261830 ext_contam=False
+[2026-12-12T05:56:11+00:00] [B3a_noFisher_s303] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=1.49 1.95 1.94 1/414 261950 ext_contam=False
+[2026-12-12T05:58:06+00:00] [B3a_noFisher_s303] Stream t=40/120 | rev=5 acc_ok=(D1:10, D2:0) self=10 ref=30 | load=1.35 1.74 1.86 1/409 262565 ext_contam=False
+[2026-12-12T05:59:56+00:00] [B3a_noFisher_s303] Stream t=60/120 | rev=7 acc_ok=(D1:14, D2:0) self=14 ref=46 | load=1.16 1.54 1.77 1/404 262680 ext_contam=False
+[2026-12-12T05:59:59+00:00] [B3a_noFisher_s303] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.15 1.53 1.77 1/404 262686 ext_contam=False
+[2026-12-12T06:02:20+00:00] [B3a_noFisher_s303] Mid-stream R_{1,1}=11.0% | rev=8 | load=1.16 1.39 1.68 1/404 263412 ext_contam=False
+[2026-12-12T06:04:20+00:00] [B3a_noFisher_s303] Stream t=80/120 | rev=10 acc_ok=(D1:14, D2:4) self=18 ref=62 | load=2.11 1.72 1.77 2/421 263656 ext_contam=False
+[2026-12-12T06:05:37+00:00] [B3a_noFisher_s303] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.33 1.87 1.82 1/422 263799 ext_contam=False
+[2026-12-12T06:05:54+00:00] [B3a_noFisher_s303] Post-shock decision=CONTENT_GATE_DISCARDED_ALL kl_canary=None | load=2.88 2.02 1.87 3/421 263850 ext_contam=False
+[2026-12-12T06:06:56+00:00] [B3a_noFisher_s303] Stream t=100/120 | rev=13 acc_ok=(D1:14, D2:10) self=24 ref=76 | load=3.11 2.25 1.96 2/421 264458 ext_contam=False
+[2026-12-12T06:09:05+00:00] [B3a_noFisher_s303] Stream t=120/120 | rev=15 acc_ok=(D1:14, D2:12) self=26 ref=94 | load=3.33 2.53 2.10 2/424 264714 ext_contam=False
+[2026-12-12T06:09:16+00:00] [B3a_noFisher_s303] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=3.35 2.56 2.11 1/424 264739 ext_contam=False
+[2026-12-12T06:15:27+00:00] [B3a_noFisher_s303_DONE] Done in 21.2m | dom=22.50% (D1=12.0%, D2=33.0%) BWT=+1.00 gen=15.0% KL_can=0.0118 | load=2.69 2.37 2.12 1/415 265848 ext_contam=False
+[2026-12-12T06:15:27+00:00] [B2_s101] Starting B2 seed=101 (120 online tasks + t_shock=90) | load=2.69 2.37 2.12 1/415 265849 ext_contam=False
+[2026-12-12T06:17:19+00:00] [B2_s101] Stream t=20/120 | rev=2 acc_ok=(D1:1, D2:0) self=1 ref=19 | load=1.35 1.97 2.00 1/414 266461 ext_contam=False
+[2026-12-12T06:19:12+00:00] [B2_s101] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=1.16 1.72 1.90 1/410 266576 ext_contam=False
+[2026-12-12T06:21:02+00:00] [B2_s101] Stream t=60/120 | rev=7 acc_ok=(D1:10, D2:0) self=10 ref=50 | load=1.13 1.54 1.81 1/406 266692 ext_contam=False
+[2026-12-12T06:21:04+00:00] [B2_s101] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.20 1.54 1.81 1/406 266698 ext_contam=False
+[2026-12-12T06:23:24+00:00] [B2_s101] Mid-stream R_{1,1}=10.0% | rev=8 | load=1.18 1.40 1.72 1/404 267337 ext_contam=False
+[2026-12-12T06:25:06+00:00] [B2_s101] Stream t=80/120 | rev=10 acc_ok=(D1:10, D2:6) self=16 ref=64 | load=2.09 1.61 1.76 2/424 267594 ext_contam=False
+[2026-12-12T06:26:00+00:00] [B2_s101] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.13 1.71 1.79 1/422 267683 ext_contam=False
+[2026-12-12T06:26:04+00:00] [B2_s101] Post-shock decision=COMMITTED_UNGATED kl_canary=0.011401 | load=2.13 1.71 1.79 1/422 267688 ext_contam=False
+[2026-12-12T06:26:52+00:00] [B2_s101] Stream t=100/120 | rev=14 acc_ok=(D1:10, D2:12) self=22 ref=78 | load=2.23 1.79 1.81 2/425 268270 ext_contam=False
+[2026-12-12T06:28:27+00:00] [B2_s101] Stream t=120/120 | rev=16 acc_ok=(D1:10, D2:16) self=26 ref=94 | load=2.08 1.89 1.84 2/425 268440 ext_contam=False
+[2026-12-12T06:28:31+00:00] [B2_s101] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.07 1.89 1.84 1/425 268445 ext_contam=False
+[2026-12-12T06:34:43+00:00] [B2_s101_DONE] Done in 19.3m | dom=21.50% (D1=10.0%, D2=33.0%) BWT=+0.00 gen=14.0% KL_can=0.0203 | load=2.55 2.19 1.96 1/419 269530 ext_contam=False
+[2026-12-12T06:34:43+00:00] [B2_s202] Starting B2 seed=202 (120 online tasks + t_shock=90) | load=2.55 2.19 1.96 1/419 269531 ext_contam=False
+[2026-12-12T06:36:34+00:00] [B2_s202] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=1.31 1.84 1.86 3/414 269646 ext_contam=False
+[2026-12-12T06:38:27+00:00] [B2_s202] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=1.14 1.61 1.77 1/408 270266 ext_contam=False
+[2026-12-12T06:40:13+00:00] [B2_s202] Stream t=60/120 | rev=7 acc_ok=(D1:11, D2:0) self=11 ref=49 | load=1.08 1.44 1.69 1/402 270377 ext_contam=False
+[2026-12-12T06:40:15+00:00] [B2_s202] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.16 1.45 1.69 1/402 270381 ext_contam=False
+[2026-12-12T06:42:36+00:00] [B2_s202] Mid-stream R_{1,1}=8.0% | rev=8 | load=1.16 1.34 1.61 1/403 271029 ext_contam=False
+[2026-12-12T06:44:16+00:00] [B2_s202] Stream t=80/120 | rev=10 acc_ok=(D1:11, D2:8) self=19 ref=61 | load=1.87 1.53 1.65 2/426 271217 ext_contam=False
+[2026-12-12T06:45:00+00:00] [B2_s202] Injecting controlled t_shock=90 burst (8 corrupted items) | load=1.89 1.59 1.67 1/427 271295 ext_contam=False
+[2026-12-12T06:45:04+00:00] [B2_s202] Post-shock decision=COMMITTED_UNGATED kl_canary=0.015338 | load=2.06 1.63 1.68 1/427 271303 ext_contam=False
+[2026-12-12T06:45:48+00:00] [B2_s202] Stream t=100/120 | rev=14 acc_ok=(D1:11, D2:16) self=27 ref=73 | load=2.15 1.71 1.70 2/426 271380 ext_contam=False
+[2026-12-12T06:47:30+00:00] [B2_s202] Stream t=120/120 | rev=16 acc_ok=(D1:11, D2:20) self=31 ref=89 | load=2.29 1.86 1.76 2/430 272053 ext_contam=False
+[2026-12-12T06:47:34+00:00] [B2_s202] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.27 1.86 1.76 1/430 272060 ext_contam=False
+[2026-12-12T06:53:44+00:00] [B2_s202_DONE] Done in 19.0m | dom=24.50% (D1=12.0%, D2=37.0%) BWT=+4.00 gen=13.0% KL_can=0.0247 | load=2.60 2.12 1.87 1/420 273186 ext_contam=False
+[2026-12-12T06:53:44+00:00] [B2_s303] Starting B2 seed=303 (120 online tasks + t_shock=90) | load=2.60 2.12 1.87 1/420 273187 ext_contam=False
+[2026-12-12T06:55:36+00:00] [B2_s303] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=1.39 1.81 1.78 1/415 273304 ext_contam=False
+[2026-12-12T06:57:28+00:00] [B2_s303] Stream t=40/120 | rev=5 acc_ok=(D1:10, D2:0) self=10 ref=30 | load=1.19 1.62 1.71 1/412 273913 ext_contam=False
+[2026-12-12T06:59:16+00:00] [B2_s303] Stream t=60/120 | rev=7 acc_ok=(D1:14, D2:0) self=14 ref=46 | load=1.08 1.45 1.64 1/406 274025 ext_contam=False
+[2026-12-12T06:59:18+00:00] [B2_s303] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.08 1.45 1.64 1/406 274029 ext_contam=False
+[2026-12-12T07:01:38+00:00] [B2_s303] Mid-stream R_{1,1}=11.0% | rev=8 | load=1.16 1.33 1.56 1/405 274176 ext_contam=False
+[2026-12-12T07:03:17+00:00] [B2_s303] Stream t=80/120 | rev=10 acc_ok=(D1:14, D2:4) self=18 ref=62 | load=1.81 1.52 1.61 2/426 274866 ext_contam=False
+[2026-12-12T07:04:17+00:00] [B2_s303] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.01 1.63 1.64 1/426 274963 ext_contam=False
+[2026-12-12T07:04:21+00:00] [B2_s303] Post-shock decision=COMMITTED_UNGATED kl_canary=0.015941 | load=2.01 1.63 1.64 1/426 274968 ext_contam=False
+[2026-12-12T07:05:15+00:00] [B2_s303] Stream t=100/120 | rev=14 acc_ok=(D1:14, D2:9) self=23 ref=77 | load=2.13 1.71 1.67 2/426 275060 ext_contam=False
+[2026-12-12T07:07:00+00:00] [B2_s303] Stream t=120/120 | rev=16 acc_ok=(D1:14, D2:12) self=26 ref=94 | load=2.86 1.99 1.77 2/429 275742 ext_contam=False
+[2026-12-12T07:07:04+00:00] [B2_s303] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.86 1.99 1.77 1/429 275747 ext_contam=False
+[2026-12-12T07:13:08+00:00] [B2_s303_DONE] Done in 19.4m | dom=24.00% (D1=11.0%, D2=37.0%) BWT=+0.00 gen=14.0% KL_can=0.0270 | load=2.76 2.24 1.90 1/419 276880 ext_contam=False
+[2026-12-12T07:13:08+00:00] [B1_s101] Starting B1 seed=101 (120 online tasks + t_shock=90) | load=2.76 2.24 1.90 1/419 276881 ext_contam=False
+[2026-12-12T07:15:00+00:00] [B1_s101] Stream t=20/120 | rev=2 acc_ok=(D1:1, D2:0) self=1 ref=19 | load=1.30 1.86 1.81 1/418 276995 ext_contam=False
+[2026-12-12T07:16:54+00:00] [B1_s101] Stream t=40/120 | rev=5 acc_ok=(D1:4, D2:0) self=4 ref=36 | load=1.36 1.71 1.76 1/413 277113 ext_contam=False
+[2026-12-12T07:18:43+00:00] [B1_s101] Stream t=60/120 | rev=7 acc_ok=(D1:8, D2:0) self=8 ref=52 | load=1.14 1.54 1.69 1/403 277724 ext_contam=False
+[2026-12-12T07:18:45+00:00] [B1_s101] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.12 1.53 1.68 1/403 277728 ext_contam=False
+[2026-12-12T07:21:06+00:00] [B1_s101] Mid-stream R_{1,1}=13.0% | rev=8 | load=1.02 1.34 1.59 1/406 277874 ext_contam=False
+[2026-12-12T07:22:43+00:00] [B1_s101] Stream t=80/120 | rev=10 acc_ok=(D1:8, D2:6) self=14 ref=66 | load=1.82 1.52 1.63 2/420 278552 ext_contam=False
+[2026-12-12T07:23:27+00:00] [B1_s101] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.38 1.70 1.68 1/428 278639 ext_contam=False
+[2026-12-12T07:23:31+00:00] [B1_s101] Post-shock decision=COMMITTED_UNGATED kl_canary=0.065614 | load=2.35 1.70 1.68 1/428 278644 ext_contam=False
+[2026-12-12T07:24:09+00:00] [B1_s101] Stream t=100/120 | rev=14 acc_ok=(D1:8, D2:13) self=21 ref=79 | load=2.62 1.85 1.73 2/431 278718 ext_contam=False
+[2026-12-12T07:25:27+00:00] [B1_s101] Stream t=120/120 | rev=16 acc_ok=(D1:8, D2:16) self=24 ref=96 | load=2.98 2.20 1.87 2/431 278874 ext_contam=False
+[2026-12-12T07:25:33+00:00] [B1_s101] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.82 2.18 1.86 1/429 278881 ext_contam=False
+[2026-12-12T07:31:08+00:00] [B1_s101_DONE] Done in 18.0m | dom=26.00% (D1=11.0%, D2=41.0%) BWT=-2.00 gen=13.0% KL_can=0.0974 | load=2.76 2.30 1.97 1/420 279937 ext_contam=False
+[2026-12-12T07:31:08+00:00] [B1_s202] Starting B1 seed=202 (120 online tasks + t_shock=90) | load=2.76 2.30 1.97 1/420 279938 ext_contam=False
+[2026-12-12T07:32:59+00:00] [B1_s202] Stream t=20/120 | rev=2 acc_ok=(D1:2, D2:0) self=2 ref=18 | load=1.36 1.92 1.87 1/416 280556 ext_contam=False
+[2026-12-12T07:34:50+00:00] [B1_s202] Stream t=40/120 | rev=5 acc_ok=(D1:5, D2:0) self=5 ref=35 | load=1.05 1.62 1.76 1/408 280667 ext_contam=False
+[2026-12-12T07:36:33+00:00] [B1_s202] Stream t=60/120 | rev=7 acc_ok=(D1:11, D2:0) self=11 ref=49 | load=1.11 1.48 1.70 1/401 280776 ext_contam=False
+[2026-12-12T07:36:35+00:00] [B1_s202] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.18 1.49 1.70 1/401 280780 ext_contam=False
+[2026-12-12T07:38:56+00:00] [B1_s202] Mid-stream R_{1,1}=15.0% | rev=8 | load=1.09 1.35 1.62 1/404 281429 ext_contam=False
+[2026-12-12T07:40:32+00:00] [B1_s202] Stream t=80/120 | rev=10 acc_ok=(D1:11, D2:7) self=18 ref=62 | load=2.00 1.64 1.70 2/427 281617 ext_contam=False
+[2026-12-12T07:41:16+00:00] [B1_s202] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.17 1.74 1.73 2/427 281694 ext_contam=False
+[2026-12-12T07:41:19+00:00] [B1_s202] Post-shock decision=COMMITTED_UNGATED kl_canary=0.072494 | load=2.17 1.74 1.73 1/427 281699 ext_contam=False
+[2026-12-12T07:41:59+00:00] [B1_s202] Stream t=100/120 | rev=14 acc_ok=(D1:11, D2:14) self=25 ref=75 | load=2.45 1.87 1.77 3/429 281774 ext_contam=False
+[2026-12-12T07:43:06+00:00] [B1_s202] Stream t=120/120 | rev=16 acc_ok=(D1:11, D2:23) self=34 ref=86 | load=2.71 2.07 1.85 2/430 282414 ext_contam=False
+[2026-12-12T07:43:10+00:00] [B1_s202] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.65 2.07 1.85 1/430 282419 ext_contam=False
+[2026-12-12T07:48:35+00:00] [B1_s202_DONE] Done in 17.5m | dom=21.00% (D1=1.0%, D2=41.0%) BWT=-14.00 gen=14.0% KL_can=0.1030 | load=2.58 2.26 1.97 2/418 283466 ext_contam=False
+[2026-12-12T07:48:35+00:00] [B1_s303] Starting B1 seed=303 (120 online tasks + t_shock=90) | load=2.58 2.26 1.97 1/418 283467 ext_contam=False
+[2026-12-12T07:50:27+00:00] [B1_s303] Stream t=20/120 | rev=2 acc_ok=(D1:3, D2:0) self=3 ref=17 | load=1.56 1.97 1.90 1/420 283585 ext_contam=False
+[2026-12-12T07:52:19+00:00] [B1_s303] Stream t=40/120 | rev=5 acc_ok=(D1:10, D2:0) self=10 ref=30 | load=1.21 1.72 1.81 1/412 284233 ext_contam=False
+[2026-12-12T07:54:04+00:00] [B1_s303] Stream t=60/120 | rev=7 acc_ok=(D1:13, D2:0) self=13 ref=47 | load=1.41 1.61 1.76 1/405 284343 ext_contam=False
+[2026-12-12T07:54:06+00:00] [B1_s303] Mid-stream t=60 eval on 100 D1 GSM8K (R_{1,1} for BWT) | load=1.38 1.60 1.76 1/405 284347 ext_contam=False
+[2026-12-12T07:56:27+00:00] [B1_s303] Mid-stream R_{1,1}=16.0% | rev=8 | load=1.17 1.42 1.66 1/403 284491 ext_contam=False
+[2026-12-12T07:57:52+00:00] [B1_s303] Stream t=80/120 | rev=10 acc_ok=(D1:13, D2:9) self=22 ref=58 | load=2.04 1.65 1.72 2/426 285159 ext_contam=False
+[2026-12-12T07:58:39+00:00] [B1_s303] Injecting controlled t_shock=90 burst (8 corrupted items) | load=2.43 1.80 1.77 1/429 285241 ext_contam=False
+[2026-12-12T07:58:43+00:00] [B1_s303] Post-shock decision=COMMITTED_UNGATED kl_canary=0.078119 | load=2.31 1.78 1.76 1/429 285246 ext_contam=False
+[2026-12-12T07:59:28+00:00] [B1_s303] Stream t=100/120 | rev=14 acc_ok=(D1:13, D2:17) self=30 ref=70 | load=2.28 1.84 1.79 2/430 285327 ext_contam=False
+[2026-12-12T08:00:45+00:00] [B1_s303] Stream t=120/120 | rev=16 acc_ok=(D1:13, D2:22) self=35 ref=85 | load=2.70 2.09 1.88 2/434 285484 ext_contam=False
+[2026-12-12T08:00:49+00:00] [B1_s303] Final t=120 held-out eval (100 D1 + 100 D2 + 100 MMLU-Pro) | load=2.81 2.12 1.89 1/434 285489 ext_contam=False
+[2026-12-12T08:06:16+00:00] [B1_s303_DONE] Done in 17.7m | dom=19.00% (D1=0.0%, D2=38.0%) BWT=-16.00 gen=14.0% KL_can=0.1248 | load=2.77 2.22 1.96 1/413 286524 ext_contam=False
+[2026-12-12T08:06:16+00:00] [ALL_DONE] Wrote /srv/flota/cawi_gpu/confirmatoria_v0_2/resultados_v0_2.json and /srv/flota/cawi_gpu/confirmatoria_v0_2/REPORTE_v0_2.md | overall=FALLA (al menos una puerta primaria no cumplio el umbral) | load=2.77 2.22 1.96 1/413 286525 ext_contam=False
+rc=0
+FIN 2026-12-12T08:06:17Z

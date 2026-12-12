@@ -1,0 +1,214 @@
+{
+  "config": {
+    "max_loadavg_1(solo antes del 1er bloque)": 1.0,
+    "max_foreign_pct": 5.0,
+    "guard_window_s": 2.0,
+    "nucleos_vigilados": "0-3,8-11",
+    "fg_cores": "0,1,8,9",
+    "bg_cores": "2,3,10,11",
+    "fg_nice": 10,
+    "bg_nice": 15,
+    "threads": 4,
+    "backend": "torch",
+    "plan": "B0,B3a,B0,B3a",
+    "n_sessions": 32,
+    "gen_tokens": 64,
+    "spacing_s": 0.5
+  },
+  "entorno": {
+    "hostname": "pc-flota",
+    "kernel": "6.8.0-155-generic",
+    "python": "3.12.3",
+    "cpu_model": "AMD Ryzen 7 5700X 8-Core Processor",
+    "cpu_count": 16,
+    "ts_utc": "2026-12-12T08:08:13Z"
+  },
+  "exit_code": 4,
+  "analysis": {
+    "threshold_pct": 8.0,
+    "min_clean_sessions_per_condition": 32,
+    "verdict": "NO CONCLUYE",
+    "verdict_reasons_no_concluye": [
+      "plan incompleto: bloque 0 B0=failed, bloque 1 B3a=not_started, bloque 2 B0=not_started, bloque 3 B3a=not_started",
+      "anti-vacuidad no cumplida en todos los bloques B3a (>= 4 pasos y >= 1 commits)",
+      "B0: 0 sesiones limpias < minimo 32",
+      "B3a: 0 sesiones limpias < minimo 32"
+    ],
+    "delta_p99_b3a_vs_b0_clean_pct": null,
+    "delta_p99_b3a_vs_b0_all_sessions_pct": null,
+    "plan_complete": false,
+    "overlap_ok_all_b3a_blocks": false,
+    "by_mode": {
+      "B0": {
+        "n_sessions": 0,
+        "n_clean": 0,
+        "n_contaminated": 0,
+        "p99_clean_ms": null,
+        "p99_all_ms": null,
+        "tokens_clean": 0
+      },
+      "B3a": {
+        "n_sessions": 0,
+        "n_clean": 0,
+        "n_contaminated": 0,
+        "p99_clean_ms": null,
+        "p99_all_ms": null,
+        "tokens_clean": 0
+      }
+    },
+    "per_block": [
+      {
+        "index": 0,
+        "mode": "B0",
+        "status": "failed",
+        "reasons": [
+          "el runner salio con rc=1"
+        ],
+        "n_sessions": 0,
+        "n_clean": 0,
+        "n_contaminated": 0,
+        "p99_clean_ms": null,
+        "p99_all_ms": null,
+        "p99_contaminated_only_ms": null,
+        "overlap_steps": null,
+        "overlap_commits": null,
+        "loadavg_1_at_preflight": 0.44
+      },
+      {
+        "index": 1,
+        "mode": "B3a",
+        "status": "not_started",
+        "reasons": [
+          "plan cortado antes: el bloque 0 (B0) fallo rc=1"
+        ],
+        "n_sessions": 0,
+        "n_clean": 0,
+        "n_contaminated": 0,
+        "p99_clean_ms": null,
+        "p99_all_ms": null,
+        "p99_contaminated_only_ms": null,
+        "overlap_steps": null,
+        "overlap_commits": null,
+        "loadavg_1_at_preflight": null
+      },
+      {
+        "index": 2,
+        "mode": "B0",
+        "status": "not_started",
+        "reasons": [
+          "plan cortado antes: el bloque 0 (B0) fallo rc=1"
+        ],
+        "n_sessions": 0,
+        "n_clean": 0,
+        "n_contaminated": 0,
+        "p99_clean_ms": null,
+        "p99_all_ms": null,
+        "p99_contaminated_only_ms": null,
+        "overlap_steps": null,
+        "overlap_commits": null,
+        "loadavg_1_at_preflight": null
+      },
+      {
+        "index": 3,
+        "mode": "B3a",
+        "status": "not_started",
+        "reasons": [
+          "plan cortado antes: el bloque 0 (B0) fallo rc=1"
+        ],
+        "n_sessions": 0,
+        "n_clean": 0,
+        "n_contaminated": 0,
+        "p99_clean_ms": null,
+        "p99_all_ms": null,
+        "p99_contaminated_only_ms": null,
+        "overlap_steps": null,
+        "overlap_commits": null,
+        "loadavg_1_at_preflight": null
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 0,
+        "b0_block": 0,
+        "b3a_block": 1,
+        "p99_b0_clean_ms": null,
+        "p99_b3a_clean_ms": null,
+        "delta_clean_pct": null
+      },
+      {
+        "pair": 1,
+        "b0_block": 2,
+        "b3a_block": 3,
+        "p99_b0_clean_ms": null,
+        "p99_b3a_clean_ms": null,
+        "delta_clean_pct": null
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "index": 0,
+      "mode": "B0",
+      "status": "failed",
+      "reasons": [
+        "el runner salio con rc=1"
+      ],
+      "preflight": {
+        "ok": true,
+        "reasons": [],
+        "loadavg": [
+          0.44,
+          1.54,
+          1.73
+        ],
+        "loadavg_gate": 1.0,
+        "max_foreign_pct": 5.0,
+        "assigned_cores": "0-3,8-11",
+        "window_s": 2.006,
+        "foreign": [],
+        "foreign_over_threshold_on_other_cores": 0,
+        "core_busy_pct_info": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "8": 0.0,
+          "9": 0.5,
+          "10": 0.5,
+          "11": 0.0
+        }
+      },
+      "result": null
+    },
+    {
+      "index": 1,
+      "mode": "B3a",
+      "status": "not_started",
+      "reasons": [
+        "plan cortado antes: el bloque 0 (B0) fallo rc=1"
+      ],
+      "preflight": null,
+      "result": null
+    },
+    {
+      "index": 2,
+      "mode": "B0",
+      "status": "not_started",
+      "reasons": [
+        "plan cortado antes: el bloque 0 (B0) fallo rc=1"
+      ],
+      "preflight": null,
+      "result": null
+    },
+    {
+      "index": 3,
+      "mode": "B3a",
+      "status": "not_started",
+      "reasons": [
+        "plan cortado antes: el bloque 0 (B0) fallo rc=1"
+      ],
+      "preflight": null,
+      "result": null
+    }
+  ]
+}

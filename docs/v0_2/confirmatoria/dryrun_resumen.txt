@@ -1,0 +1,1 @@
+dryrun sha_bueno rc=0 (debe ser 0) · sha_malo rc=1 (debe ser 1)

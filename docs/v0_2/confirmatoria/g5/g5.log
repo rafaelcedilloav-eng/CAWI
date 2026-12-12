@@ -1,0 +1,27 @@
+[G5v02] bloque 0 B0: lanzando
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:31,  9.12it/s]Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 1093.05it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1054.90it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/srv/flota/cawi_gpu/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[G5 B0] sessions=32 contaminated=0 overlap_steps=0 overlap_commits=0
+[G5v02] bloque 1 B3a: lanzando
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  40%|████      | 116/290 [00:00<00:00, 1083.40it/s]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 1157.00it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1218.49it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  31%|███       | 89/290 [00:00<00:00, 871.41it/s]Loading weights:  76%|███████▌  | 219/290 [00:00<00:00, 1116.91it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1149.31it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/srv/flota/cawi_gpu/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[G5 B3a] sessions=32 contaminated=0 overlap_steps=132 overlap_commits=33
+[G5v02] bloque 2 B0: lanzando
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 75/290 [00:00<00:00, 739.00it/s]Loading weights:  68%|██████▊   | 197/290 [00:00<00:00, 1014.16it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1083.88it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/srv/flota/cawi_gpu/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[G5 B0] sessions=32 contaminated=0 overlap_steps=0 overlap_commits=0
+[G5v02] bloque 3 B3a: lanzando
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:31,  9.28it/s]Loading weights:  68%|██████▊   | 197/290 [00:00<00:00, 1117.08it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1039.35it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 67/290 [00:00<00:00, 664.28it/s]Loading weights:  68%|██████▊   | 197/290 [00:00<00:00, 1003.43it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1079.99it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/srv/flota/cawi_gpu/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[G5 B3a] sessions=32 contaminated=0 overlap_steps=131 overlap_commits=33
+[G5v02] veredicto=FALLA exit=0

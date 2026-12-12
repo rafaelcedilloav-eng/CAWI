@@ -1,0 +1,85 @@
+{
+  "mode": "dry-run",
+  "checks": {
+    "out_dir_exists": true,
+    "hf_home_set": true,
+    "omp_threads_le_8": true,
+    "zero_compute_executed": true,
+    "prereg_v0_2_sha_matches": true
+  },
+  "config": {
+    "spec_version": "CAWI v0.2 (borrador; sin preregistro congelado)",
+    "prereg_path": "/srv/flota/cawi_gpu/PREREGISTRO_v0_2.md",
+    "prereg_sha256": "71f62d9ccf3f5ea65165ded979024adc6c24d6807938a0489428d3d95c91a87c",
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_license": "Apache-2.0",
+    "baselines": [
+      "B0",
+      "B1",
+      "B2",
+      "B3a",
+      "B3a_noFisher"
+    ],
+    "excluded_baselines": [
+      "B3b (KV migration deferred to Phase 2)"
+    ],
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "eval_seed": 20260617,
+    "boot_seed": 20261209,
+    "n_eval_gen": 100,
+    "hyperparams": {
+      "k_blocks": 2,
+      "lora_r": 8,
+      "lora_alpha": 16.0,
+      "lr": 0.00015,
+      "weight_decay": 0.01,
+      "micro_batch": 2,
+      "commit_every_steps": 4,
+      "max_seq_len": 320,
+      "eps_step": 0.02,
+      "eps_total": 0.5,
+      "fisher_top_k": 0.25,
+      "fisher_lambda": 1e-06,
+      "s_max": 4,
+      "staleness_gamma": 1.0,
+      "tau_kl_nats": 0.02,
+      "delta_loss_nats": 0.05,
+      "k_rej_backoff": 2,
+      "eta_min": 1e-05,
+      "ph_delta": 0.005,
+      "ph_lambda": 0.04,
+      "ph_omega_H": 0.25,
+      "rcu_slots_Q": 3,
+      "history_ring_H": 8,
+      "cooldown_windows": 2,
+      "content_gate": true,
+      "delta_probe_nats": 0.05,
+      "shock_repeats": 4
+    },
+    "baselines_run": [
+      "B3a",
+      "B3a_noFisher",
+      "B2",
+      "B1"
+    ],
+    "platform": {
+      "device": "cuda",
+      "torch_version": "2.14.1+rocm7.2",
+      "hip_version": "7.2.53211",
+      "device_name": "AMD Radeon RX 6650 XT",
+      "gcn_arch": "gfx1030",
+      "hsa_override_gfx_version": "10.3.0",
+      "use_hub_kernels": "NO",
+      "attn_implementation": null,
+      "deterministic_algorithms": false
+    },
+    "dev_split_seed": null,
+    "shock_kind": "corrupt"
+  },
+  "config_tag": "c4fa4bba",
+  "prereg": "verificado"
+}
