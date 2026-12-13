@@ -1,3 +1,7 @@
+<p align="center">
+  <img alt="CAWI" src="./banner.png" width="100%">
+</p>
+
 # CAWI — Continuous Asynchronous Weight Integration
 
 **Status:** the first experiment is done, and it **falsified** the minimal version (v0.1). The safety side held: no forgetting, almost no drift, and bit-exact numerics. The learning gain was too small (+2.17 pts against the +4.0 preregistered), latency was measured on a loaded host, and the drift gate did not catch a small poisoning burst. Details are in [`experiments/v0_1_minimal/NOTES.md`](experiments/v0_1_minimal/NOTES.md). Every result, good or bad, is kept in this repo.
