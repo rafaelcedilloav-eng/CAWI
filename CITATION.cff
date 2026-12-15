@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use CAWI or its results, please cite the preprint."
+title: "CAWI: Continuous Asynchronous Weight Integration for Online Autoregressive LLM Serving — A Preregistered Falsification Study"
+authors:
+  - family-names: Cedillo
+    given-names: Rafael
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0005-1071-7595"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/rafaelcedilloav-eng/CAWI"
+doi: 10.5281/zenodo.25214901
+date-released: 2026-12-14
+keywords:
+  - continual learning
+  - online fine-tuning
+  - LLM serving
+  - LoRA
+  - stochastic rounding
+  - preregistration
+  - negative result
+  - tail latency
+preferred-citation:
+  type: article
+  title: "CAWI: Continuous Asynchronous Weight Integration for Online Autoregressive LLM Serving — A Preregistered Falsification Study"
+  authors:
+    - family-names: Cedillo
+      given-names: Rafael
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0005-1071-7595"
+  doi: 10.5281/zenodo.25214901
+  url: "https://zenodo.org/records/25214901"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  notes: "Preprint v1"
